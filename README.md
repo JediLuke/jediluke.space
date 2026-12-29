@@ -38,7 +38,7 @@ Keeping it simple for now. More to come.
 
 ### Deployment
 
-Hosted on [Cloudflare Pages](https://pages.cloudflare.com/) (free tier). Deployment is manual — I just copy-paste `index.html` into the Cloudflare dashboard. No build step, no CI/CD, no complexity.
+Hosted on [Cloudflare Pages](https://pages.cloudflare.com/) (free tier). Pushing a change to `index.html` on `main` deploys it automatically with a GitHub Action (`.github/workflows/deploy.yml`). No build step, and only `index.html` is published.
 
 ---
 
