@@ -304,9 +304,27 @@
             outline: none;
         }
 
-        /* Slides share one grid cell, so the card keeps its height as they change */
+        /* Fixed height: every slide is the same size, and long text is clipped to fit.
+           Keep each summary under about 40 characters so it fits on its one line. */
         .talks-track {
             display: grid;
+            grid-template: 8.25rem / minmax(0, 1fr);
+        }
+
+        .talks-track h3 {
+            display: -webkit-box;
+            -webkit-box-orient: vertical;
+            -webkit-line-clamp: 2;
+            overflow: hidden;
+            overflow-wrap: anywhere;
+            line-height: 1.3;
+        }
+
+        .talks-track .talk-meta,
+        .talks-track .talk-desc {
+            overflow: hidden;
+            text-overflow: ellipsis;
+            white-space: nowrap;
         }
 
         .talks-track .talk-item {
@@ -1262,13 +1280,13 @@
                 <article class="talk-item is-active">
                     <h3>Quillex Hits 1.0 &ndash; the First Native Elixir Text Editor</h3>
                     <p class="talk-meta">ElixirConf US · September 2026</p>
-                    <p class="talk-desc">My lightning talk on a text editor written entirely in Elixir: how it's built, how I used agents and executable specs to get it to 1.0, and a live demo.</p>
+                    <p class="talk-desc">A text editor written entirely in Elixir</p>
                     <a href="/blog/quillex-1-0/" class="talk-link">Read &amp; watch →</a>
                 </article>
                 <article class="talk-item">
                     <h3>Building a Memex in Elixir</h3>
                     <p class="talk-meta">Denver Elixir Meetup · December 2021</p>
-                    <p class="talk-desc">Exploring Vannevar Bush's original memex concept and my journey to build a TiddlyWiki-inspired personal knowledge system in Elixir. The UI is built with Scenic and will eventually become part of Flamelex, my larger text editor project.</p>
+                    <p class="talk-desc">My personal knowledge system in Elixir</p>
                     <a href="/blog/memex-in-elixir/" class="talk-link">Read &amp; watch →</a>
                 </article>
             </div>
