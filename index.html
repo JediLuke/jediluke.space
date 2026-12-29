@@ -4,7 +4,7 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>JediLuke | jediluke.space</title>
-    <meta name="description" content="Luke Taylor - Software Engineer building developer tools and graphical interfaces with Elixir and Scenic">
+    <meta name="description" content="Luke Taylor - Staff Software Engineer building developer tools and graphical interfaces with Elixir and Scenic">
     <style>
         * {
             margin: 0;
@@ -166,6 +166,50 @@
             color: #a8d4a4;
         }
 
+        .resume-callout {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 1rem;
+            margin: -0.75rem 0 1.5rem;
+            padding: 0.7rem 1rem;
+            font-family: 'SF Mono', 'Fira Code', 'Consolas', monospace;
+            font-size: 0.78rem;
+            color: #c8d8e8;
+            text-decoration: none;
+            background: rgba(148, 93, 214, 0.08);
+            border: 1px solid rgba(148, 93, 214, 0.35);
+            border-radius: 4px;
+            transition: background 0.2s, border-color 0.2s;
+        }
+
+        .resume-callout-cmd {
+            color: #8a9aaa;
+        }
+
+        .resume-callout-prompt {
+            color: #945dd6;
+        }
+
+        .resume-callout-label {
+            color: #b87ee6;
+            white-space: nowrap;
+        }
+
+        .resume-callout-arrow {
+            display: inline-block;
+            transition: transform 0.2s;
+        }
+
+        .resume-callout:hover {
+            background: rgba(148, 93, 214, 0.16);
+            border-color: rgba(148, 93, 214, 0.7);
+        }
+
+        .resume-callout:hover .resume-callout-arrow {
+            transform: translateX(4px);
+        }
+
         .talks-section {
             text-align: left;
             margin-bottom: 1.5rem;
@@ -221,6 +265,72 @@
             color: #b87ee6;
         }
 
+        .talks-header {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            margin-bottom: 1rem;
+        }
+
+        .talks-header h2 {
+            margin-bottom: 0;
+        }
+
+        .talks-nav {
+            display: flex;
+            align-items: center;
+            gap: 0.35rem;
+        }
+
+        .talks-count {
+            font-family: 'SF Mono', 'Fira Code', 'Consolas', monospace;
+            font-size: 0.65rem;
+            color: #5a6a7a;
+            min-width: 2.6em;
+            text-align: center;
+        }
+
+        .talks-btn {
+            width: 22px;
+            height: 22px;
+            padding: 0;
+            border: 1px solid rgba(148, 93, 214, 0.3);
+            border-radius: 4px;
+            background: rgba(0, 0, 0, 0.2);
+            color: #945dd6;
+            font-size: 1rem;
+            line-height: 1;
+            cursor: pointer;
+            transition: color 0.2s, border-color 0.2s;
+        }
+
+        .talks-btn:hover,
+        .talks-btn:focus-visible {
+            color: #b87ee6;
+            border-color: rgba(148, 93, 214, 0.6);
+            outline: none;
+        }
+
+        .talks-track .talk-item {
+            display: none;
+        }
+
+        .talks-track .talk-item.is-active {
+            display: block;
+            animation: talkFade 0.35s ease;
+        }
+
+        @keyframes talkFade {
+            from { opacity: 0; transform: translateY(4px); }
+            to   { opacity: 1; transform: none; }
+        }
+
+        @media (prefers-reduced-motion: reduce) {
+            .talks-track .talk-item.is-active {
+                animation: none;
+            }
+        }
+
         .links {
             display: flex;
             justify-content: center;
@@ -255,6 +365,42 @@
             height: 20px;
         }
 
+        .slack-hint {
+            display: inline-flex;
+            align-items: center;
+            gap: 0.4rem;
+            margin-top: 1rem;
+            font-family: 'SF Mono', 'Fira Code', 'Consolas', monospace;
+            font-size: 0.7rem;
+            color: #5a6a7a;
+            text-decoration: none;
+            transition: color 0.2s;
+        }
+
+        .slack-hint strong {
+            font-weight: 500;
+            color: #8a9aaa;
+            transition: color 0.2s;
+        }
+
+        .slack-hint-arrow {
+            color: #945dd6;
+            font-size: 0.9rem;
+            transition: transform 0.2s;
+        }
+
+        .slack-hint:hover {
+            color: #8a9aaa;
+        }
+
+        .slack-hint:hover strong {
+            color: #b87ee6;
+        }
+
+        .slack-hint:hover .slack-hint-arrow {
+            transform: translateX(3px);
+        }
+
         /* Glitch effect */
         .glitch-mode {
             animation: glitch 0.3s infinite;
@@ -271,24 +417,33 @@
 
         /* Matrix rain canvas */
         #matrix-canvas {
+            display: none; /* not in the compositor at all until it's needed */
             position: fixed;
             top: 0;
             left: 0;
             width: 100%;
             height: 100%;
             z-index: 0;
-            opacity: 0;
-            transition: opacity 1s ease;
             pointer-events: none;
         }
 
         #matrix-canvas.active {
-            opacity: 1;
+            display: block;
+            animation: matrixIn 1s ease both;
         }
 
         #matrix-canvas.fading {
-            opacity: 0;
-            transition: opacity 1.5s ease-out;
+            animation: matrixOut 1.5s ease-out both;
+        }
+
+        @keyframes matrixIn {
+            from { opacity: 0; }
+            to   { opacity: 1; }
+        }
+
+        @keyframes matrixOut {
+            from { opacity: 1; }
+            to   { opacity: 0; }
         }
 
         /* Resume View */
@@ -298,11 +453,20 @@
             z-index: 10;
             background: #fff;
             color: #333;
-            max-width: 800px;
+            max-width: 860px;
             width: 100%;
             border-radius: 8px;
-            padding: 2.5rem;
+            padding: 0 2.5rem 2rem;
             line-height: 1.5;
+            overflow: hidden;
+        }
+
+        .resume::before {
+            content: '';
+            display: block;
+            height: 6px;
+            margin: 0 -2.5rem 2rem;
+            background: linear-gradient(90deg, #945dd6, #4a9eff);
         }
 
         .resume.visible { display: block; }
@@ -310,40 +474,56 @@
         .resume-header {
             display: flex;
             gap: 1.5rem;
+            align-items: flex-start;
             margin-bottom: 1.5rem;
-            padding-bottom: 1.5rem;
-            border-bottom: 2px solid #945dd6;
         }
 
         .resume-avatar {
-            width: 100px;
-            height: 100px;
-            border-radius: 50%;
+            width: 96px;
+            height: 96px;
+            border-radius: 6px;
             object-fit: cover;
+            border: 2px solid #945dd6;
+            box-shadow: 5px 5px 0 #e6ddf5;
+            flex-shrink: 0;
+        }
+
+        .resume-prompt {
+            font-family: 'SF Mono', 'Fira Code', 'Consolas', monospace;
+            font-size: 0.75rem;
+            color: #945dd6;
+            letter-spacing: 0.05em;
+            margin-bottom: 0.1rem;
         }
 
         .resume-intro h1 {
-            font-size: 1.8rem;
-            color: #222;
-            margin-bottom: 0.25rem;
+            font-size: 2.1rem;
+            line-height: 1.1;
+            color: #1a1a2e;
+            letter-spacing: -0.02em;
+            margin-bottom: 0.35rem;
         }
 
         .resume-intro .tagline {
-            color: #666;
+            color: #444;
             font-size: 1rem;
-            margin-bottom: 0.5rem;
+            font-weight: 500;
+            margin-bottom: 0.3rem;
         }
 
         .resume-intro .personal {
             font-size: 0.85rem;
-            color: #888;
+            color: #777;
         }
 
         .resume-contact {
             margin-left: auto;
             text-align: right;
-            font-size: 0.85rem;
+            font-family: 'SF Mono', 'Fira Code', 'Consolas', monospace;
+            font-size: 0.76rem;
             color: #666;
+            line-height: 1.9;
+            white-space: nowrap;
         }
 
         .resume-contact a {
@@ -351,79 +531,278 @@
             text-decoration: none;
         }
 
+        .resume-contact a:hover {
+            text-decoration: underline;
+        }
+
+        /* Highlights strip */
+        .resume-stats {
+            list-style: none;
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 0.75rem;
+            margin-bottom: 2rem;
+        }
+
+        .resume-stats li {
+            border: 1px solid #e6e0f0;
+            border-left: 3px solid #945dd6;
+            border-radius: 4px;
+            padding: 0.6rem 0.85rem;
+            background: #faf8fd;
+        }
+
+        .resume-stats strong {
+            display: block;
+            font-family: 'SF Mono', 'Fira Code', 'Consolas', monospace;
+            font-size: 1.05rem;
+            color: #1a1a2e;
+            margin-bottom: 0.1rem;
+        }
+
+        .resume-stats span {
+            font-size: 0.74rem;
+            color: #666;
+            line-height: 1.3;
+            display: block;
+        }
+
         .resume-body {
             display: grid;
-            grid-template-columns: 1fr 1.2fr;
-            gap: 2rem;
+            grid-template-columns: 1fr 1.35fr;
+            gap: 2.25rem;
         }
 
         .resume h2 {
-            font-size: 0.9rem;
+            font-family: 'SF Mono', 'Fira Code', 'Consolas', monospace;
+            font-size: 0.72rem;
+            font-weight: 600;
             text-transform: uppercase;
-            letter-spacing: 0.1em;
+            letter-spacing: 0.18em;
             color: #945dd6;
-            margin-bottom: 1rem;
-            padding-bottom: 0.25rem;
-            border-bottom: 2px solid #945dd6;
+            margin-bottom: 0.9rem;
+            display: flex;
+            align-items: center;
+            gap: 0.6rem;
+        }
+
+        .resume h2::before {
+            content: '#';
+            color: #c9b8e8;
+        }
+
+        .resume h2::after {
+            content: '';
+            flex: 1;
+            height: 1px;
+            background: #e6e0f0;
         }
 
         .resume section {
-            margin-bottom: 1.5rem;
+            margin-bottom: 1.6rem;
         }
 
         .resume p {
-            font-size: 0.9rem;
-            margin-bottom: 0.75rem;
+            font-size: 0.88rem;
+            margin-bottom: 0.6rem;
+            color: #444;
         }
 
-        .skills-list {
-            font-size: 0.85rem;
-            color: #555;
+
+        .skill-group {
+            margin-bottom: 0.7rem;
         }
 
-        .skills-list li {
-            margin-bottom: 0.4rem;
+        .skill-group h3 {
+            font-family: 'SF Mono', 'Fira Code', 'Consolas', monospace;
+            font-size: 0.66rem;
+            font-weight: 500;
+            color: #888;
+            text-transform: uppercase;
+            letter-spacing: 0.1em;
+            margin-bottom: 0.35rem;
+        }
+
+        .chips {
+            list-style: none;
+            display: flex;
+            flex-wrap: wrap;
+            gap: 0.3rem;
+        }
+
+        .chips li {
+            font-family: 'SF Mono', 'Fira Code', 'Consolas', monospace;
+            font-size: 0.69rem;
+            color: #4a3a6a;
+            background: #f4effb;
+            border: 1px solid #e6ddf5;
+            border-radius: 3px;
+            padding: 0.15rem 0.45rem;
+        }
+
+        .chips li.hot {
+            background: #945dd6;
+            border-color: #945dd6;
+            color: #fff;
+        }
+
+        .resume-list {
             list-style: none;
         }
 
+        .resume-list li {
+            font-size: 0.85rem;
+            color: #444;
+            margin-bottom: 0.6rem;
+            padding-left: 1.1rem;
+            position: relative;
+        }
+
+        .resume-list li::before {
+            content: '|>';
+            position: absolute;
+            left: 0;
+            top: 0.15em;
+            font-family: 'SF Mono', 'Fira Code', 'Consolas', monospace;
+            font-size: 0.68rem;
+            color: #945dd6;
+        }
+
+        .resume-list strong {
+            color: #1a1a2e;
+        }
+
+        .resume-list a {
+            color: #945dd6;
+            text-decoration: none;
+        }
+
+        .resume-list a:hover {
+            text-decoration: underline;
+        }
+
+        .resume-list small {
+            display: block;
+            font-family: 'SF Mono', 'Fira Code', 'Consolas', monospace;
+            font-size: 0.66rem;
+            color: #888;
+            margin-top: 0.1rem;
+        }
+
+        .timeline {
+            list-style: none;
+            margin-left: 0.4rem;
+            border-left: 2px solid #e6ddf5;
+        }
+
         .job {
-            margin-bottom: 1.25rem;
+            position: relative;
+            padding: 0 0 1.2rem 1.25rem;
+        }
+
+        .job:last-child {
+            padding-bottom: 0;
+        }
+
+        .job::before {
+            content: '';
+            position: absolute;
+            left: -7px;
+            top: 0.3rem;
+            width: 12px;
+            height: 12px;
+            border-radius: 50%;
+            background: #fff;
+            border: 2px solid #945dd6;
+            box-sizing: border-box;
+        }
+
+        .job.current::before {
+            background: #945dd6;
+            box-shadow: 0 0 0 4px #efe7fa;
+        }
+
+        .job-date {
+            font-family: 'SF Mono', 'Fira Code', 'Consolas', monospace;
+            font-size: 0.68rem;
+            color: #945dd6;
+            letter-spacing: 0.04em;
+            margin-bottom: 0.1rem;
         }
 
         .job-title {
             font-weight: 600;
-            color: #222;
+            color: #1a1a2e;
             font-size: 0.95rem;
+            margin-bottom: 0;
         }
 
         .job-company {
-            color: #945dd6;
-            font-size: 0.85rem;
-        }
-
-        .job-date {
-            font-size: 0.8rem;
-            color: #888;
-            margin-bottom: 0.25rem;
+            font-size: 0.82rem;
+            color: #666;
+            margin-bottom: 0.3rem;
         }
 
         .job-desc {
-            font-size: 0.85rem;
+            font-size: 0.83rem;
+            color: #555;
+            margin-bottom: 0;
+        }
+
+        .job-bullets {
+            list-style: none;
+            font-size: 0.83rem;
             color: #555;
         }
 
-        .education-item {
-            margin-bottom: 1rem;
+        .job-bullets li {
+            position: relative;
+            padding-left: 0.9rem;
+            margin-bottom: 0.3rem;
+        }
+
+        .job-bullets li::before {
+            content: '';
+            position: absolute;
+            left: 0;
+            top: 0.55em;
+            width: 5px;
+            height: 5px;
+            border-radius: 50%;
+            background: #945dd6;
         }
 
         .education-item strong {
-            color: #222;
+            color: #1a1a2e;
+        }
+
+        .education-item .edu-where {
+            display: block;
+            font-family: 'SF Mono', 'Fira Code', 'Consolas', monospace;
+            font-size: 0.68rem;
+            color: #888;
+            margin-bottom: 0.3rem;
         }
 
         .education-item p {
-            font-size: 0.85rem;
+            font-size: 0.83rem;
             color: #555;
+            margin-bottom: 0.3rem;
         }
+
+        .resume-footer {
+            margin-top: 1.5rem;
+            padding-top: 1rem;
+            border-top: 1px solid #e6e0f0;
+            font-family: 'SF Mono', 'Fira Code', 'Consolas', monospace;
+            font-size: 0.68rem;
+            color: #999;
+            display: flex;
+            justify-content: space-between;
+            gap: 1rem;
+        }
+
+        .resume-footer span { color: #945dd6; }
 
         /* Floating buttons */
         .fab-container {
@@ -473,13 +852,19 @@
 
         /* Print styles */
         @page {
-            margin: 0.4in;
+            margin: 0; /* no margin box = no browser header/footer */
         }
 
         @media print {
+            html, body {
+                height: auto;
+                min-height: 0;
+            }
+
             body {
+                display: block;
                 background: #fff;
-                padding: 0;
+                padding: 0.35in 0.45in;
                 font-size: 11px;
             }
 
@@ -492,36 +877,59 @@
                 box-shadow: none;
                 padding: 0;
                 max-width: 100%;
+                overflow: visible;
+                zoom: 0.79;
+                -webkit-print-color-adjust: exact;
+                print-color-adjust: exact;
+            }
+
+            .resume::before {
+                display: none;
             }
 
             .resume-header {
-                border-bottom-color: #333;
                 margin-bottom: 0.75rem;
-                padding-bottom: 0.75rem;
                 gap: 1rem;
             }
 
             .resume-avatar {
-                width: 70px;
-                height: 70px;
+                width: 68px;
+                height: 68px;
+                box-shadow: none;
             }
 
             .resume-intro h1 {
-                font-size: 1.4rem;
-                margin-bottom: 0.1rem;
+                font-size: 1.5rem;
             }
 
             .resume-intro .tagline {
                 font-size: 0.85rem;
-                margin-bottom: 0.25rem;
             }
 
-            .resume-intro .personal {
-                font-size: 0.75rem;
-            }
-
+            .resume-intro .personal,
             .resume-contact {
-                font-size: 0.75rem;
+                font-size: 0.72rem;
+            }
+
+            .resume-contact a {
+                color: #333;
+            }
+
+            .resume-stats {
+                gap: 0.5rem;
+                margin-bottom: 0.8rem;
+            }
+
+            .resume-stats li {
+                padding: 0.4rem 0.6rem;
+            }
+
+            .resume-stats strong {
+                font-size: 0.9rem;
+            }
+
+            .resume-stats span {
+                font-size: 0.68rem;
             }
 
             .resume-body {
@@ -529,33 +937,38 @@
             }
 
             .resume h2 {
-                color: #333;
-                border-bottom-color: #333;
-                font-size: 0.8rem;
+                font-size: 0.68rem;
                 margin-bottom: 0.5rem;
-                padding-bottom: 0.15rem;
             }
 
             .resume section {
-                margin-bottom: 0.75rem;
+                margin-bottom: 0.7rem;
+                break-inside: avoid;
             }
 
             .resume p {
-                font-size: 0.8rem;
+                font-size: 0.78rem;
                 margin-bottom: 0.4rem;
                 line-height: 1.4;
             }
 
-            .skills-list {
-                font-size: 0.75rem;
+            .chips li {
+                font-size: 0.64rem;
+                padding: 0.08rem 0.35rem;
             }
 
-            .skills-list li {
-                margin-bottom: 0.2rem;
+            .resume-list li {
+                font-size: 0.76rem;
+                margin-bottom: 0.35rem;
             }
 
             .job {
-                margin-bottom: 0.7rem;
+                padding-bottom: 0.55rem;
+                break-inside: avoid;
+            }
+
+            .job.current::before {
+                box-shadow: none;
             }
 
             .job-title {
@@ -563,48 +976,66 @@
             }
 
             .job-company {
-                color: #333;
-                font-size: 0.75rem;
-            }
-
-            .job-date {
-                font-size: 0.7rem;
-                margin-bottom: 0.1rem;
+                font-size: 0.74rem;
+                margin-bottom: 0.15rem;
             }
 
             .job-desc {
-                font-size: 0.75rem;
+                font-size: 0.74rem;
                 line-height: 1.35;
             }
 
+            .job-bullets {
+                font-size: 0.74rem;
+                line-height: 1.35;
+            }
+
+            .job-bullets li {
+                margin-bottom: 0.15rem;
+            }
+
             .education-item p {
-                font-size: 0.75rem;
+                font-size: 0.74rem;
                 margin-bottom: 0.2rem;
             }
 
-            .resume-contact a {
-                color: #333;
+            .resume-footer {
+                display: none;
             }
         }
 
         @media (max-width: 600px) {
+            .resume {
+                padding: 0 1.25rem 1.5rem;
+            }
+
+            .resume::before {
+                margin: 0 -1.25rem 1.5rem;
+            }
+
             .resume-header {
                 flex-direction: column;
+                align-items: center;
                 text-align: center;
             }
 
             .resume-contact {
                 margin-left: 0;
                 text-align: center;
-                margin-top: 1rem;
+                line-height: 1.7;
+            }
+
+            .resume-stats {
+                grid-template-columns: 1fr 1fr;
             }
 
             .resume-body {
                 grid-template-columns: 1fr;
             }
 
-            .resume-avatar {
-                margin: 0 auto;
+            .resume-footer {
+                flex-direction: column;
+                gap: 0.25rem;
             }
         }
         /* =========================
@@ -773,8 +1204,8 @@
             <img src="https://avatars.githubusercontent.com/u/1879634?s=400" alt="Luke Taylor" class="avatar">
         </div>
         <h1>JediLuke</h1>
-        <p class="title">Software Engineer</p>
-        <p class="subtitle">Elixir Specialist</p>
+        <p class="title">Staff Software Engineer</p>
+        <p class="subtitle">Elixir &amp; Agentic AI Specialist</p>
         <pre class="code-bio"><span class="code-comment"># What I do</span>
 [<span class="code-var">:problems</span>, <span class="code-var">:opportunities</span>]
 |&gt; <span class="code-fn">understand_deeply</span>()
@@ -782,14 +1213,34 @@
 |&gt; <span class="code-fn">ship_reliably</span>()
 |&gt; <span class="code-fn">document_clearly</span>()</pre>
 
+        <a href="#resume" class="resume-callout resume-btn">
+            <span class="resume-callout-cmd"><span class="resume-callout-prompt">$</span> cat ~/resume</span>
+            <span class="resume-callout-label">My resume <span class="resume-callout-arrow">→</span></span>
+        </a>
+
         <section class="talks-section">
-            <h2>Blogs & Talks</h2>
-            <article class="talk-item">
-                <h3>Building a Memex in Elixir</h3>
-                <p class="talk-meta">Denver Elixir Meetup · December 2021</p>
-                <p class="talk-desc">Exploring Vannevar Bush's original memex concept and my journey to build a TiddlyWiki-inspired personal knowledge system in Elixir. The UI is built with Scenic and will eventually become part of Flamelex, my larger text editor project.</p>
-                <a href="https://www.youtube.com/watch?v=ahyH5EqSDwk" target="_blank" rel="noopener" class="talk-link">Watch on YouTube →</a>
-            </article>
+            <div class="talks-header">
+                <h2>Blogs & Talks</h2>
+                <div class="talks-nav">
+                    <button type="button" class="talks-btn" id="talks-prev" aria-label="Previous talk">&lsaquo;</button>
+                    <span class="talks-count" id="talks-count" aria-live="polite">1 / 2</span>
+                    <button type="button" class="talks-btn" id="talks-next" aria-label="Next talk">&rsaquo;</button>
+                </div>
+            </div>
+            <div class="talks-track" id="talks-track">
+                <article class="talk-item is-active">
+                    <h3>Quillex Hits 1.0 &ndash; the First Native Elixir Text Editor</h3>
+                    <p class="talk-meta">ElixirConf US · September 2026</p>
+                    <p class="talk-desc">A talk I gave at ElixirConf celebrating Quillex reaching 1.0: a text editor written entirely in Elixir, rendered natively with Scenic. Why build an editor in the BEAM, how I used agentic development techniques like spec-driven development to get there, and where the project goes next.</p>
+                    <a href="https://www.youtube.com/watch?v=6d69M74qRKI&amp;list=PLVqsKC3zWaDc&amp;index=12" target="_blank" rel="noopener" class="talk-link">Watch on YouTube →</a>
+                </article>
+                <article class="talk-item">
+                    <h3>Building a Memex in Elixir</h3>
+                    <p class="talk-meta">Denver Elixir Meetup · December 2021</p>
+                    <p class="talk-desc">Exploring Vannevar Bush's original memex concept and my journey to build a TiddlyWiki-inspired personal knowledge system in Elixir. The UI is built with Scenic and will eventually become part of Flamelex, my larger text editor project.</p>
+                    <a href="https://www.youtube.com/watch?v=ahyH5EqSDwk" target="_blank" rel="noopener" class="talk-link">Watch on YouTube →</a>
+                </article>
+            </div>
         </section>
 
         <div class="links">
@@ -798,12 +1249,25 @@
                     <path d="M12 0C5.37 0 0 5.37 0 12c0 5.31 3.435 9.795 8.205 11.385.6.105.825-.255.825-.57 0-.285-.015-1.23-.015-2.235-3.015.555-3.795-.735-4.035-1.41-.135-.345-.72-1.41-1.23-1.695-.42-.225-1.02-.78-.015-.795.945-.015 1.62.87 1.845 1.23 1.08 1.815 2.805 1.305 3.495.99.105-.78.42-1.305.765-1.605-2.67-.3-5.46-1.335-5.46-5.925 0-1.305.465-2.385 1.23-3.225-.12-.3-.54-1.53.12-3.18 0 0 1.005-.315 3.3 1.23.96-.27 1.98-.405 3-.405s2.04.135 3 .405c2.295-1.56 3.3-1.23 3.3-1.23.66 1.65.24 2.88.12 3.18.765.84 1.23 1.905 1.23 3.225 0 4.605-2.805 5.625-5.475 5.925.435.375.81 1.095.81 2.22 0 1.605-.015 2.895-.015 3.3 0 .315.225.69.825.57A12.02 12.02 0 0024 12c0-6.63-5.37-12-12-12z"/>
                 </svg>
             </a>
+            <a href="https://www.linkedin.com/in/lukejtaylor/" target="_blank" rel="noopener" aria-label="LinkedIn">
+                <svg viewBox="0 0 24 24" fill="currentColor">
+                    <path d="M20.447 20.452h-3.554v-5.569c0-1.328-.027-3.037-1.852-3.037-1.853 0-2.136 1.445-2.136 2.939v5.667H9.351V9h3.414v1.561h.046c.477-.9 1.637-1.85 3.37-1.85 3.601 0 4.267 2.37 4.267 5.455v6.286zM5.337 7.433c-1.144 0-2.063-.926-2.063-2.065 0-1.138.92-2.063 2.063-2.063 1.14 0 2.064.925 2.064 2.063 0 1.139-.925 2.065-2.064 2.065zm1.782 13.019H3.555V9h3.564v11.452zM22.225 0H1.771C.792 0 0 .774 0 1.729v20.542C0 23.227.792 24 1.771 24h20.451C23.2 24 24 23.227 24 22.271V1.729C24 .774 23.2 0 22.222 0h.003z"/>
+                </svg>
+            </a>
+            <a href="https://elixir-slack.community" target="_blank" rel="noopener" aria-label="Elixir Slack">
+                <svg viewBox="0 0 24 24" fill="currentColor">
+                    <path d="M5.042 15.165a2.528 2.528 0 0 1-2.52 2.523A2.528 2.528 0 0 1 0 15.165a2.527 2.527 0 0 1 2.522-2.52h2.52v2.52zm1.271 0a2.527 2.527 0 0 1 2.521-2.52 2.527 2.527 0 0 1 2.521 2.52v6.313A2.528 2.528 0 0 1 8.834 24a2.528 2.528 0 0 1-2.521-2.522v-6.313zM8.834 5.042a2.528 2.528 0 0 1-2.521-2.52A2.528 2.528 0 0 1 8.834 0a2.528 2.528 0 0 1 2.521 2.522v2.52H8.834zm0 1.271a2.528 2.528 0 0 1 2.521 2.521 2.528 2.528 0 0 1-2.521 2.521H2.522A2.528 2.528 0 0 1 0 8.834a2.528 2.528 0 0 1 2.522-2.521h6.312zm10.122 2.521a2.528 2.528 0 0 1 2.522-2.521A2.528 2.528 0 0 1 24 8.834a2.528 2.528 0 0 1-2.522 2.521h-2.522V8.834zm-1.268 0a2.528 2.528 0 0 1-2.523 2.521 2.527 2.527 0 0 1-2.52-2.521V2.522A2.527 2.527 0 0 1 15.165 0a2.528 2.528 0 0 1 2.523 2.522v6.312zm-2.523 10.122a2.528 2.528 0 0 1 2.523 2.522A2.528 2.528 0 0 1 15.165 24a2.527 2.527 0 0 1-2.52-2.522v-2.522h2.52zm0-1.268a2.527 2.527 0 0 1-2.52-2.523 2.526 2.526 0 0 1 2.52-2.52h6.313A2.527 2.527 0 0 1 24 15.165a2.528 2.528 0 0 1-2.522 2.523h-6.313z"/>
+                </svg>
+            </a>
             <a href="#resume" class="resume-btn" aria-label="View Resume">
                 <svg viewBox="0 0 24 24" fill="currentColor">
                     <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8l-6-6zm-1 2l5 5h-5V4zm-3 9h6v2h-6v-2zm0 4h6v2h-6v-2zm0-8h2v2h-2V9z"/>
                 </svg>
             </a>
         </div>
+        <a href="https://elixir-slack.community" target="_blank" rel="noopener" class="slack-hint">
+            <span class="slack-hint-arrow">&#8627;</span> msg <strong>@JediLuke</strong> on the Elixir Slack
+        </a>
     </div>
 
     <!-- Resume View -->
@@ -814,91 +1278,167 @@
         <header class="resume-header">
             <img src="https://avatars.githubusercontent.com/u/1879634?s=200" alt="Luke Taylor" class="resume-avatar">
             <div class="resume-intro">
+                <p class="resume-prompt">$ whoami</p>
                 <h1>Luke Taylor</h1>
-                <p class="tagline">Software Engineer, passionate about pragmatism</p>
-                <p class="personal">Australian expat in Texas. Dog dad to two hounds.</p>
+                <p class="tagline">Staff Software Engineer · Elixir &amp; Agentic AI Specialist</p>
+                <p class="personal">Coffee aficionado. Text-editor nerd. Doting dad to two hounds.</p>
             </div>
             <div class="resume-contact">
-                <p>Austin, TX</p>
+                <p>Perth, Western Australia</p>
                 <p><a href="https://jediluke.space">jediluke.space</a></p>
+                <p><a href="https://github.com/JediLuke" target="_blank" rel="noopener">github.com/JediLuke</a></p>
+                <p><a href="https://www.linkedin.com/in/lukejtaylor/" target="_blank" rel="noopener">linkedin.com/in/lukejtaylor</a></p>
             </div>
         </header>
+
+        <ul class="resume-stats">
+            <li><strong>12+ years</strong><span>of software engineering experience, from Ericsson to today</span></li>
+            <li><strong>$1M+ saved</strong><span>supply-chain waste reduction platform I led at PepsiCo</span></li>
+            <li><strong>Millions / day</strong><span>of calls and meetings transcribed by Elixir systems I ran</span></li>
+            <li><strong>Quillex 1.0</strong><span>the first native Elixir text editor, shipped 2026</span></li>
+        </ul>
 
         <div class="resume-body">
             <div class="resume-left">
                 <section>
                     <h2>About Me</h2>
-                    <p>Building scalable web applications since 2015 across diverse tech stacks. Proficient in backend services and intuitive frontends. Roots in functional programming, adaptable to many languages. Currently at Pepsi eCommerce on supply chain systems; previously at Dubber building AI speech-to-text processing millions of files daily.</p>
+                    <p>Engineer since 2013, on the BEAM since Ericsson and never really left. I have run Elixir systems transcribing millions of calls a day, built supply-chain ETL and anomaly detection at PepsiCo, and shipped an in-house agentic assistant on LangChain. Off the clock I build native Elixir developer tools with Scenic.</p>
+                    <p>Lately that means agentic development. I wrote Sexy Spex, an executable-specification framework for Elixir with a Given/When/Then DSL, then used it to drive Quillex to 1.0 spec-first: write the scenario, let the agent make it pass, repeat. The specs double as living documentation that both humans and AI agents can read and run.</p>
                 </section>
 
                 <section>
-                    <h2>Experienced With</h2>
-                    <ul class="skills-list">
-                        <li>Elixir, OTP, Phoenix, Ecto, LiveView, LiveBook</li>
-                        <li>Ruby, Python, Rust, Java, Erlang, Linux</li>
-                        <li>Postgres, RabbitMQ, Kafka, SQS</li>
-                        <li>AWS, Prometheus, Kibana, Jenkins, git</li>
-                        <li>Docker, Kubernetes, Terraform</li>
-                    </ul>
+                    <h2>Toolkit</h2>
+                    <div class="skill-group">
+                        <h3>Core</h3>
+                        <ul class="chips">
+                            <li class="hot">Elixir</li><li class="hot">OTP</li><li>Erlang</li><li>Phoenix</li><li>LiveView</li><li>Ecto</li><li>Scenic</li><li>Livebook</li>
+                        </ul>
+                    </div>
+                    <div class="skill-group">
+                        <h3>AI &amp; Agents</h3>
+                        <ul class="chips">
+                            <li class="hot">Agentic workflows</li><li class="hot">Spec-first (BDD)</li><li>LangChain</li><li>LLM integration</li><li>Speech-to-text pipelines</li><li>Anomaly detection</li>
+                        </ul>
+                    </div>
+                    <div class="skill-group">
+                        <h3>Also fluent</h3>
+                        <ul class="chips">
+                            <li>Ruby</li><li>Python</li><li>Rust</li><li>Java</li><li>React</li><li>Linux</li>
+                        </ul>
+                    </div>
+                    <div class="skill-group">
+                        <h3>Data &amp; messaging</h3>
+                        <ul class="chips">
+                            <li>Postgres</li><li>Kafka</li><li>RabbitMQ</li><li>SQS</li>
+                        </ul>
+                    </div>
+                    <div class="skill-group">
+                        <h3>Cloud &amp; ops</h3>
+                        <ul class="chips">
+                            <li>AWS</li><li>Docker</li><li>Kubernetes</li><li>Terraform</li><li>Prometheus</li><li>Kibana</li><li>Jenkins</li><li>git</li>
+                        </ul>
+                    </div>
                 </section>
 
                 <section>
                     <h2>Open Source</h2>
-                    <p><strong>Flamelex</strong> - Emacs clone in Elixir/Scenic with memex implementation.</p>
-                    <p><strong>Scenic</strong> - Core contributions to the native Elixir GUI library.</p>
+                    <ul class="resume-list">
+                        <li>
+                            <strong><a href="https://github.com/JediLuke/quillex" target="_blank" rel="noopener">Quillex</a></strong> — the first native Elixir text editor, built on Scenic. Hit 1.0 in 2026.
+                            <small>github.com/JediLuke/quillex</small>
+                        </li>
+                        <li>
+                            <strong><a href="https://github.com/JediLuke/spex" target="_blank" rel="noopener">Sexy Spex</a></strong> — executable Given/When/Then specifications for AI-driven development. Built on ExUnit, with GUI testing for Scenic apps.
+                            <small>hex.pm/packages/sexy_spex</small>
+                        </li>
+                        <li>
+                            <strong><a href="https://github.com/ScenicFramework/scenic" target="_blank" rel="noopener">Scenic</a></strong> — core contributions to the native Elixir GUI framework.
+                            <small>github.com/ScenicFramework/scenic</small>
+                        </li>
+                    </ul>
                 </section>
 
+
                 <section>
-                    <h2>Education</h2>
-                    <div class="education-item">
-                        <strong>Curtin University</strong> <span style="color:#666;font-size:0.85rem;">— Perth, Western Australia</span>
-                        <p>B.S. Computer Science, Double Major in Electronic Engineering & Communications. Graduated 2013 with High Honors.</p>
-                        <p>Thesis: Swarm-intelligence algorithms for autonomous mining vehicles</p>
-                    </div>
+                    <h2>Talks</h2>
+                    <ul class="resume-list">
+                        <li>
+                            <strong><a href="https://www.youtube.com/watch?v=6d69M74qRKI" target="_blank" rel="noopener">Quillex Hits 1.0</a></strong> — the First Native Elixir Text Editor
+                            <small>ElixirConf US · September 2026</small>
+                        </li>
+                        <li>
+                            <strong><a href="https://www.youtube.com/watch?v=ahyH5EqSDwk" target="_blank" rel="noopener">Building a Memex in Elixir</a></strong>
+                            <small>Denver Elixir Meetup · December 2021</small>
+                        </li>
+                    </ul>
                 </section>
+
             </div>
 
             <div class="resume-right">
                 <section>
-                    <h2>Career Summary</h2>
+                    <h2>Career</h2>
+                    <ul class="timeline">
+                        <li class="job current">
+                            <p class="job-date">Nov 2022 — Present</p>
+                            <p class="job-title">Initiative Lead / Senior Software Engineer</p>
+                            <p class="job-company">PepsiCo Beverages</p>
+                            <ul class="job-bullets">
+                                <li>Led a team of 3 building a supply-chain optimisation platform that scans inventory for at-risk stock and recommends actions to planners. Measured savings of $1M+ in reduced expired product over two years.</li>
+                                <li>Built an in-house agentic assistant on LangChain, used by around 20 supply-chain planners to query and act on that data in plain language.</li>
+                                <li>Own the back-end integrations with third-party APIs and the large-scale ETL pipelines the platform runs on, including k-means anomaly detection. Mentor the engineers on the team.</li>
+                            </ul>
+                        </li>
+                        <li class="job">
+                            <p class="job-date">Mar 2018 — Nov 2022</p>
+                            <p class="job-title">Senior Software Engineer (AI Infrastructure)</p>
+                            <p class="job-company">Dubber</p>
+                            <p class="job-desc">Wrote, maintained and deployed a fleet of 6 Elixir microservices, connected over a RabbitMQ message bus, transcribing millions of phone calls and meetings a day. Multi-cloud deployments with monitoring and uptime support.</p>
+                        </li>
+                        <li class="job">
+                            <p class="job-date">Mar 2017 — Mar 2018</p>
+                            <p class="job-title">Senior Developer</p>
+                            <p class="job-company">1Scope</p>
+                            <p class="job-desc">Built a React web app matching high schoolers with jobs.</p>
+                        </li>
+                        <li class="job">
+                            <p class="job-date">Jul 2015 — Mar 2017</p>
+                            <p class="job-title">Co-founder / Senior Engineer</p>
+                            <p class="job-company">SkyGrid</p>
+                            <p class="job-desc">IoT protocol exchange server and device manager in Erlang, integrating devices with telcos.</p>
+                        </li>
+                        <li class="job">
+                            <p class="job-date">Nov 2013 — Jul 2015</p>
+                            <p class="job-title">RF &amp; Communications Engineer, Graduate Program</p>
+                            <p class="job-company">Ericsson</p>
+                            <p class="job-desc">RF and network design, Erlang and Java software engineering, 4G integration across distributed systems.</p>
+                        </li>
+                        <li class="job">
+                            <p class="job-date">Summer 2012 — 3 months</p>
+                            <p class="job-title">Student Engineer, Summer Placement (Control Systems)</p>
+                            <p class="job-company">Rio Tinto</p>
+                            <p class="job-desc">Three-month student placement in control systems engineering for mining operations.</p>
+                        </li>
+                    </ul>
+                </section>
 
-                    <div class="job">
-                        <p class="job-title">Initiative Lead / Senior Software Engineer</p>
-                        <p class="job-company">Pepsico Beverages</p>
-                        <p class="job-date">November 2022 - Present</p>
-                        <p class="job-desc">Back-end systems handling 3rd party APIs. Large ETL pipelines for supply chain. K-means anomaly detection. Built in-house supply chain expert bot using LangChain.</p>
-                    </div>
 
-                    <div class="job">
-                        <p class="job-title">Senior Software Engineer (AI Infrastructure)</p>
-                        <p class="job-company">Dubber</p>
-                        <p class="job-date">March 2018 - November 2022</p>
-                        <p class="job-desc">Wrote, maintained, deployed Elixir applications responsible for transcribing millions of phone calls & meetings a day. Deployed to multiple clouds with monitoring and uptime support.</p>
-                    </div>
-
-                    <div class="job">
-                        <p class="job-title">Senior Developer</p>
-                        <p class="job-company">1Scope</p>
-                        <p class="job-date">March 2017 - March 2018</p>
-                        <p class="job-desc">Developed a React web-app that found jobs for high schoolers.</p>
-                    </div>
-
-                    <div class="job">
-                        <p class="job-title">Co-founder / Senior Engineer</p>
-                        <p class="job-company">SkyGrid</p>
-                        <p class="job-date">July 2015 - March 2017</p>
-                        <p class="job-desc">Wrote an IoT protocol exchange server, as well as device manager, in Erlang, for integrating devices & telcos.</p>
-                    </div>
-
-                    <div class="job">
-                        <p class="job-title">RF & Communications Engineer - Graduate Program</p>
-                        <p class="job-company">Ericsson</p>
-                        <p class="job-date">November 2013 - July 2015</p>
-                        <p class="job-desc">RF & Network design. Software engineer (Erlang, Java). 4G Integration specialist, distributed systems architectures.</p>
+                <section>
+                    <h2>Education</h2>
+                    <div class="education-item">
+                        <strong>Curtin University</strong>
+                        <span class="edu-where">Perth, Western Australia · Graduated 2013</span>
+                        <p>B.S. Computer Science, double major in Electronic Engineering &amp; Communications. High Honors.</p>
+                        <p>Thesis: swarm-intelligence algorithms for autonomous mining vehicles.</p>
                     </div>
                 </section>
             </div>
         </div>
+
+        <footer class="resume-footer">
+            <span>$ luke --version</span>
+            <span>2026.09 · Perth, WA</span>
+        </footer>
     </div>
 
     <!-- Floating Action Buttons (visible on resume view) -->
@@ -916,68 +1456,48 @@
     </div>
 
     <script>
-        // ===== Navigation =====
+        const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+        // ===== View switching (card <-> resume) =====
+        const cardEl = document.getElementById('card');
+        const resumeEl = document.getElementById('resume');
+        const fabsEl = document.getElementById('fabs');
+
+        function setView(view) {
+            const showingResume = view === 'resume';
+            cardEl.classList.toggle('hidden', showingResume);
+            resumeEl.classList.toggle('visible', showingResume);
+            fabsEl.classList.toggle('hidden', !showingResume);
+            document.body.classList.toggle('no-scroll', !showingResume);
+            // The game is pure decoration behind the card: don't burn CPU while reading the resume
+            if (showingResume) pausePong(); else resumePong();
+        }
+
         function showResume() {
-            document.getElementById('card').classList.add('hidden');
-            document.getElementById('resume').classList.add('visible');
-            document.getElementById('fabs').classList.remove('hidden');
-            document.body.classList.remove('no-scroll');
             history.pushState({ view: 'resume' }, '', '#resume');
-            // Pause pong to save CPU when viewing resume
-            if (typeof pausePong === 'function') pausePong();
+            setView('resume');
         }
 
         function showCard() {
-            document.getElementById('card').classList.remove('hidden');
-            document.getElementById('resume').classList.remove('visible');
-            document.getElementById('fabs').classList.add('hidden');
-            document.body.classList.add('no-scroll');
-            history.pushState({ view: 'card' }, '', '/');
-            // Resume pong when back to card view
-            if (typeof resumePong === 'function') resumePong();
+            history.pushState({ view: 'card' }, '', location.pathname);
+            setView('card');
         }
 
-        window.addEventListener('popstate', (e) => {
-            if (location.hash === '#resume') {
-                document.getElementById('card').classList.add('hidden');
-                document.getElementById('resume').classList.add('visible');
-                document.getElementById('fabs').classList.remove('hidden');
-                document.body.classList.remove('no-scroll');
-                if (typeof pausePong === 'function') pausePong();
-            } else {
-                document.getElementById('card').classList.remove('hidden');
-                document.getElementById('resume').classList.remove('visible');
-                document.getElementById('fabs').classList.add('hidden');
-                document.body.classList.add('no-scroll');
-                if (typeof resumePong === 'function') resumePong();
-            }
-        });
+        window.addEventListener('popstate', () => setView(location.hash === '#resume' ? 'resume' : 'card'));
 
-        // Set initial scroll state
-        if (location.hash === '#resume') {
-            showResume();
-        } else {
-            document.body.classList.add('no-scroll');
-        }
-
-        const card = document.getElementById('card');
-
-        // Handle resume link click with JS enhancement
-        document.querySelector('.resume-btn').addEventListener('click', (e) => {
+        document.querySelectorAll('.resume-btn').forEach((btn) => btn.addEventListener('click', (e) => {
             e.preventDefault();
             showResume();
-        });
+        }));
 
-        // Handle back link click
         document.querySelector('.fab-back').addEventListener('click', (e) => {
             e.preventDefault();
             showCard();
         });
 
-        // ===== Konami Code → Matrix Rain =====
+        // ===== Konami Code -> Matrix Rain =====
         const konamiCode = ['ArrowUp','ArrowUp','ArrowDown','ArrowDown','ArrowLeft','ArrowRight','ArrowLeft','ArrowRight','b','a'];
         let konamiIndex = 0;
-        let matrixActive = false;
 
         document.addEventListener('keydown', (e) => {
             if (e.key === konamiCode[konamiIndex]) {
@@ -992,92 +1512,115 @@
         });
 
         // ===== Matrix Rain =====
-        const canvas = document.getElementById('matrix-canvas');
-        const ctx = canvas.getContext('2d');
-        let matrixInterval;
-
-        function initMatrix() {
-            canvas.width = window.innerWidth;
-            canvas.height = window.innerHeight;
-        }
-
-        window.addEventListener('resize', initMatrix);
-        initMatrix();
-
+        // One owner for the canvas: startMatrix/stopMatrix. Runs on requestAnimationFrame
+        // (so it stops in background tabs) and releases its backing store when idle.
+        const matrixCanvas = document.getElementById('matrix-canvas');
+        const matrixCtx = matrixCanvas.getContext('2d');
+        const MATRIX_FONT_PX = 14;
+        const MATRIX_FRAME_MS = 50;
         const elixirChars = '|>defpfnend%{}[]@&<>:=_+*'.split('');
-        let columns, drops;
+        let matrixActive = false;
+        let matrixRafId = null;
+        let matrixLastDraw = 0;
+        let drops = [];
 
-        function setupMatrix() {
-            const fontSize = 14;
-            columns = Math.floor(canvas.width / fontSize);
-            drops = Array(columns).fill(1);
+        function sizeMatrix() {
+            matrixCanvas.width = window.innerWidth;
+            matrixCanvas.height = window.innerHeight;
+            const columns = Math.floor(matrixCanvas.width / MATRIX_FONT_PX);
+            drops = Array.from({ length: columns }, (_, i) => drops[i] || 1);
+            // Resizing a canvas resets its context state, so the font is set here rather than per frame
+            matrixCtx.font = MATRIX_FONT_PX + 'px "SF Mono", "Fira Code", monospace';
         }
 
         function drawMatrix() {
-            ctx.fillStyle = 'rgba(10, 10, 12, 0.05)';
-            ctx.fillRect(0, 0, canvas.width, canvas.height);
-
-            ctx.fillStyle = '#945dd6';
-            ctx.font = '14px "SF Mono", "Fira Code", monospace';
+            matrixCtx.fillStyle = 'rgba(10, 10, 12, 0.05)';
+            matrixCtx.fillRect(0, 0, matrixCanvas.width, matrixCanvas.height);
 
             for (let i = 0; i < drops.length; i++) {
                 const char = elixirChars[Math.floor(Math.random() * elixirChars.length)];
-                ctx.fillStyle = Math.random() > 0.9 ? '#fff' : 'rgba(148, 93, 214, 0.8)';
-                ctx.fillText(char, i * 14, drops[i] * 14);
+                matrixCtx.fillStyle = Math.random() > 0.9 ? '#fff' : 'rgba(148, 93, 214, 0.8)';
+                matrixCtx.fillText(char, i * MATRIX_FONT_PX, drops[i] * MATRIX_FONT_PX);
 
-                if (drops[i] * 14 > canvas.height && Math.random() > 0.975) {
+                if (drops[i] * MATRIX_FONT_PX > matrixCanvas.height && Math.random() > 0.975) {
                     drops[i] = 0;
                 }
                 drops[i]++;
             }
         }
 
-        function toggleMatrix() {
-            matrixActive = !matrixActive;
-
-            if (matrixActive) {
-                setupMatrix();
-                canvas.classList.add('active');
-                matrixInterval = setInterval(drawMatrix, 50);
-            } else {
-                canvas.classList.remove('active');
-                clearInterval(matrixInterval);
-                ctx.clearRect(0, 0, canvas.width, canvas.height);
+        function matrixLoop(timestamp) {
+            if (!matrixActive) {
+                matrixRafId = null;
+                return;
             }
+            if (timestamp - matrixLastDraw >= MATRIX_FRAME_MS) {
+                matrixLastDraw = timestamp;
+                drawMatrix();
+            }
+            matrixRafId = requestAnimationFrame(matrixLoop);
+        }
+
+        function startMatrix() {
+            if (matrixActive) return;
+            matrixActive = true;
+            sizeMatrix();
+            matrixCanvas.classList.remove('fading');
+            matrixCanvas.classList.add('active');
+            matrixLastDraw = 0;
+            matrixRafId = requestAnimationFrame(matrixLoop);
+        }
+
+        function stopMatrix() {
+            matrixActive = false;
+            if (matrixRafId) {
+                cancelAnimationFrame(matrixRafId);
+                matrixRafId = null;
+            }
+            matrixCanvas.classList.remove('active', 'fading');
+            // A full-screen canvas holds several MB even when hidden: give it back
+            matrixCanvas.width = 0;
+            matrixCanvas.height = 0;
+        }
+
+        function toggleMatrix() {
+            if (winEffectActive) return; // the win sequence owns the canvas for a few seconds
+            if (matrixActive) stopMatrix(); else startMatrix();
         }
 
         // ===== Typing effect on page load =====
         const h1 = document.querySelector('.card h1');
-        const originalText = h1.textContent;
-        h1.textContent = '';
-        let charIndex = 0;
 
-        function typeWriter() {
-            if (charIndex < originalText.length) {
-                h1.textContent += originalText.charAt(charIndex);
-                charIndex++;
-                setTimeout(typeWriter, 80 + Math.random() * 50);
-            }
+        if (!reduceMotion) {
+            const originalText = h1.textContent;
+            h1.textContent = '';
+            let charIndex = 0;
+
+            const typeWriter = () => {
+                if (charIndex < originalText.length) {
+                    h1.textContent += originalText.charAt(charIndex);
+                    charIndex++;
+                    setTimeout(typeWriter, 80 + Math.random() * 50);
+                }
+            };
+
+            setTimeout(typeWriter, 500);
         }
-
-        setTimeout(typeWriter, 500);
 
         // ===== Background Pong Game =====
         const pongCanvas = document.getElementById('pong-canvas');
-        const pongCtx = pongCanvas.getContext('2d', {
-            alpha: true,
-            desynchronized: true,  // Reduces latency, helps some browsers
-            willReadFrequently: false
-        });
-
-        // Disable image smoothing for crisp pixels
+        const pongCtx = pongCanvas.getContext('2d', { alpha: true });
         pongCtx.imageSmoothingEnabled = false;
 
-        // Handle HiDPI displays - draw at physical pixels for maximum crispness
-        const isFirefox = navigator.userAgent.includes('Firefox');
+        // The canvas is hidden by CSS on phones; don't draw into a canvas nobody can see
+        const phoneQuery = window.matchMedia('(max-width: 500px)');
+
+        // A full-screen canvas at DPR 2 is 4x the pixels to clear, fill and composite every
+        // frame. For a translucent background game that's not worth it, so draw at DPR 1.
+        const MAX_DPR = 1;
         let canvasW, canvasH, dpr, physW, physH;
-        let lineDashPattern = [10, 10];  // Pre-allocated, updated on resize
-        let scoreFont = '72px "SF Mono", monospace';  // Pre-allocated
+        const lineDashPattern = [10, 10];
+        let scoreFont = '72px "SF Mono", monospace';
 
         // Convert logical to physical pixels (always integers)
         function px(v) {
@@ -1085,34 +1628,40 @@
         }
 
         function resizePong() {
-            // Firefox struggles with high DPR canvas, cap at 1
-            const maxDpr = isFirefox ? 1 : 2;
-            dpr = Math.min(window.devicePixelRatio || 1, maxDpr);
+            dpr = Math.min(window.devicePixelRatio || 1, MAX_DPR);
 
             const w = window.innerWidth;
             const h = window.innerHeight;
 
-            // Set CSS display size (logical pixels)
             pongCanvas.style.width = w + 'px';
             pongCanvas.style.height = h + 'px';
 
-            // Physical pixel dimensions (integers only!)
             physW = Math.floor(w * dpr);
             physH = Math.floor(h * dpr);
             pongCanvas.width = physW;
             pongCanvas.height = physH;
 
-            // Store logical dimensions for game logic
             canvasW = w;
             canvasH = h;
 
-            // Update pre-allocated values that depend on dpr
             lineDashPattern[0] = px(10);
             lineDashPattern[1] = px(10);
             scoreFont = px(72) + 'px "SF Mono", monospace';
         }
         resizePong();
-        window.addEventListener('resize', resizePong);
+
+        // Coalesce resize storms (window drags, mobile address bar) into one reallocation per frame
+        let resizeScheduled = false;
+        window.addEventListener('resize', () => {
+            if (resizeScheduled) return;
+            resizeScheduled = true;
+            requestAnimationFrame(() => {
+                resizeScheduled = false;
+                resizePong();
+                if (matrixActive) sizeMatrix();
+                if (!pongAnimationId) drawPong(); // keep a correct static frame while paused
+            });
+        });
 
         // Game constants
         const PADDLE_HEIGHT = 80;
@@ -1131,9 +1680,11 @@
         let playerScore = 0;
         let aiScore = 0;
         let gameRunning = true;
-        let pongPaused = false;  // Pause when viewing resume to save CPU
+        let pongPaused = false;  // true while the resume is showing
         let targetPlayerY = playerY;
         let lastTimestamp = 0;
+        let pongAnimationId = null;
+        let winEffectActive = false;
 
         // Mouse control
         document.addEventListener('mousemove', (e) => {
@@ -1161,20 +1712,13 @@
 
         function triggerWinEffect() {
             gameRunning = false;
-            matrixActive = true;
-            setupMatrix();
-            canvas.classList.add('active');
-            matrixInterval = setInterval(drawMatrix, 65);
-
+            winEffectActive = true;
+            stopMatrix();   // if Konami mode was already on, hand over cleanly: never two loops on one canvas
+            startMatrix();
+            setTimeout(() => matrixCanvas.classList.add('fading'), 4000);
             setTimeout(() => {
-                canvas.classList.add('fading');
-            }, 4000);
-
-            setTimeout(() => {
-                matrixActive = false;
-                canvas.classList.remove('active', 'fading');
-                clearInterval(matrixInterval);
-                ctx.clearRect(0, 0, canvas.width, canvas.height);
+                stopMatrix();
+                winEffectActive = false;
                 resetGame();
             }, 5500);
         }
@@ -1248,17 +1792,17 @@
         }
 
         // Pre-allocated values to avoid GC pressure
-        const PONG_COLOR = 'rgba(148, 93, 214, 0.2)';
+        const PONG_LINE = 'rgba(148, 93, 214, 0.3)';
+        const PONG_PADDLE = 'rgba(148, 93, 214, 0.6)';
+        const PONG_BALL = 'rgba(205, 160, 255, 0.95)';
+        const PONG_SCORE = 'rgba(148, 93, 214, 0.35)';
         const EMPTY_DASH = [];
 
         function drawPong() {
-            // Clear at physical size
             pongCtx.clearRect(0, 0, physW, physH);
 
-            pongCtx.fillStyle = PONG_COLOR;
-            pongCtx.strokeStyle = PONG_COLOR;
-
-            // Center line (using pre-allocated dash pattern)
+            // Center line
+            pongCtx.strokeStyle = PONG_LINE;
             pongCtx.setLineDash(lineDashPattern);
             pongCtx.beginPath();
             pongCtx.moveTo(physW >> 1, 0);
@@ -1269,32 +1813,32 @@
             // Paddles - all integer physical pixels
             const paddleW = px(PADDLE_WIDTH);
             const paddleH = px(PADDLE_HEIGHT);
+            pongCtx.fillStyle = PONG_PADDLE;
             pongCtx.fillRect(px(20), px(playerY), paddleW, paddleH);
             pongCtx.fillRect(physW - px(20) - paddleW, px(aiY), paddleW, paddleH);
 
             // Ball - integer physical pixels
             const ballPx = px(BALL_SIZE);
-            const ballDrawX = px(ballX) - (ballPx >> 1);
-            const ballDrawY = px(ballY) - (ballPx >> 1);
-            pongCtx.fillRect(ballDrawX, ballDrawY, ballPx, ballPx);
+            pongCtx.fillStyle = PONG_BALL;
+            pongCtx.fillRect(px(ballX) - (ballPx >> 1), px(ballY) - (ballPx >> 1), ballPx, ballPx);
 
             // Score - bottom center of each half
+            pongCtx.fillStyle = PONG_SCORE;
             pongCtx.font = scoreFont;
             const scoreY = physH - px(40);
-            pongCtx.fillText(playerScore, (physW >> 2) - px(20), scoreY);  // Center of left half
-            pongCtx.fillText(aiScore, (physW >> 2) * 3 - px(20), scoreY);  // Center of right half
+            pongCtx.fillText(playerScore, (physW >> 2) - px(20), scoreY);
+            pongCtx.fillText(aiScore, (physW >> 2) * 3 - px(20), scoreY);
         }
-
-        let pongAnimationId = null;
 
         function pongLoop(timestamp) {
             if (pongPaused) {
                 pongAnimationId = null;
-                return;  // Stop the loop when paused
+                return;
             }
 
             if (!lastTimestamp) lastTimestamp = timestamp;
 
+            // Cap dt so a backgrounded tab doesn't teleport the ball on return
             const dt = Math.min((timestamp - lastTimestamp) / 1000, 0.1);
             lastTimestamp = timestamp;
 
@@ -1304,19 +1848,26 @@
             pongAnimationId = requestAnimationFrame(pongLoop);
         }
 
+        function pongAllowed() {
+            return !pongPaused && !phoneQuery.matches && !reduceMotion;
+        }
+
         function startPong() {
-            if (!pongAnimationId && !pongPaused) {
-                lastTimestamp = 0;  // Reset timestamp to avoid jump
-                pongAnimationId = requestAnimationFrame(pongLoop);
+            if (pongAnimationId || !pongAllowed()) return;
+            lastTimestamp = 0;
+            pongAnimationId = requestAnimationFrame(pongLoop);
+        }
+
+        function stopPongLoop() {
+            if (pongAnimationId) {
+                cancelAnimationFrame(pongAnimationId);
+                pongAnimationId = null;
             }
         }
 
         function pausePong() {
             pongPaused = true;
-            if (pongAnimationId) {
-                cancelAnimationFrame(pongAnimationId);
-                pongAnimationId = null;
-            }
+            stopPongLoop();
         }
 
         function resumePong() {
@@ -1324,8 +1875,73 @@
             startPong();
         }
 
-        // Start the game
-        startPong();
+        // Stop the loop when the viewport shrinks to phone size (canvas hidden), restart when it grows
+        phoneQuery.addEventListener('change', () => phoneQuery.matches ? stopPongLoop() : startPong());
+
+        // Reduced motion: show the court as a still frame instead of animating
+        if (reduceMotion) drawPong();
+
+        // ===== Talks carousel: auto-cycles until the visitor takes over =====
+        (function () {
+            const items = Array.from(document.querySelectorAll('#talks-track .talk-item'));
+            if (items.length < 2) return;
+
+            const section = document.querySelector('.talks-section');
+            const prevBtn = document.getElementById('talks-prev');
+            const nextBtn = document.getElementById('talks-next');
+            const counter = document.getElementById('talks-count');
+            const INTERVAL_MS = 8000;
+
+            let index = 0;
+            let timer = null;
+            let manual = false;
+
+            function show(i) {
+                index = (i + items.length) % items.length;
+                items.forEach((el, n) => el.classList.toggle('is-active', n === index));
+                counter.textContent = `${index + 1} / ${items.length}`;
+            }
+
+            function stop() {
+                if (timer) {
+                    clearInterval(timer);
+                    timer = null;
+                }
+            }
+
+            function start() {
+                if (manual || reduceMotion || document.hidden || timer) return;
+                timer = setInterval(() => show(index + 1), INTERVAL_MS);
+            }
+
+            function takeOver(step) {
+                manual = true;
+                stop();
+                show(index + step);
+            }
+
+            prevBtn.addEventListener('click', () => takeOver(-1));
+            nextBtn.addEventListener('click', () => takeOver(1));
+
+            section.addEventListener('mouseenter', stop);
+            section.addEventListener('mouseleave', start);
+            section.addEventListener('focusin', stop);
+            section.addEventListener('focusout', start);
+            document.addEventListener('visibilitychange', () => document.hidden ? stop() : start());
+
+            start();
+        })();
+
+        // ===== Print filename =====
+        // Browsers name a saved PDF after the page title, so swap it while the print dialog is open
+        const pageTitle = document.title;
+        window.addEventListener('beforeprint', () => { document.title = 'LukeTaylor-Resume'; });
+        window.addEventListener('afterprint', () => { document.title = pageTitle; });
+
+        // ===== Boot =====
+        // Last on purpose: every function above is now defined and every `let` initialised,
+        // so landing directly on #resume can no longer throw before the game exists.
+        setView(location.hash === '#resume' ? 'resume' : 'card');
     </script>
 </body>
 </html>
