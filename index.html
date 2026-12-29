@@ -27,67 +27,17 @@
             overflow: hidden;
         }
 
-        /* Animated background grid */
-        .bg-grid {
+        /* Background grid disabled - caused Firefox performance issues */
+        .bg-grid { display: none; }
+
+        /* Pong canvas */
+        #pong-canvas {
             position: fixed;
             top: 0;
             left: 0;
-            width: 100%;
-            height: 100%;
-            background-image:
-                linear-gradient(rgba(148, 93, 214, 0.03) 1px, transparent 1px),
-                linear-gradient(90deg, rgba(148, 93, 214, 0.03) 1px, transparent 1px);
-            background-size: 50px 50px;
             z-index: 0;
-        }
-
-        /* Floating symbols */
-        .symbols {
-            position: fixed;
-            top: 0;
-            left: 0;
-            width: 100%;
-            height: 100%;
-            z-index: 0;
-            overflow: hidden;
-            pointer-events: none;
-        }
-
-        .symbol {
-            position: absolute;
-            font-family: 'SF Mono', 'Fira Code', 'Consolas', monospace;
-            color: rgba(148, 93, 214, 0.15);
-            font-size: 1.1rem;
-            animation: float 25s infinite linear;
-            user-select: none;
-        }
-
-        .symbol:nth-child(1) { left: 2%; animation-delay: 0s; }
-        .symbol:nth-child(2) { left: 6%; animation-delay: -3s; }
-        .symbol:nth-child(3) { left: 11%; animation-delay: -7s; }
-        .symbol:nth-child(4) { left: 16%; animation-delay: -12s; }
-        .symbol:nth-child(5) { left: 21%; animation-delay: -18s; }
-        .symbol:nth-child(6) { left: 26%; animation-delay: -1s; }
-        .symbol:nth-child(7) { left: 31%; animation-delay: -9s; }
-        .symbol:nth-child(8) { left: 36%; animation-delay: -14s; }
-        .symbol:nth-child(9) { left: 41%; animation-delay: -5s; }
-        .symbol:nth-child(10) { left: 46%; animation-delay: -20s; }
-        .symbol:nth-child(11) { left: 51%; animation-delay: -11s; }
-        .symbol:nth-child(12) { left: 56%; animation-delay: -2s; }
-        .symbol:nth-child(13) { left: 61%; animation-delay: -16s; }
-        .symbol:nth-child(14) { left: 66%; animation-delay: -8s; }
-        .symbol:nth-child(15) { left: 71%; animation-delay: -22s; }
-        .symbol:nth-child(16) { left: 76%; animation-delay: -4s; }
-        .symbol:nth-child(17) { left: 81%; animation-delay: -13s; }
-        .symbol:nth-child(18) { left: 86%; animation-delay: -19s; }
-        .symbol:nth-child(19) { left: 91%; animation-delay: -6s; }
-        .symbol:nth-child(20) { left: 96%; animation-delay: -15s; }
-
-        @keyframes float {
-            0% { transform: translateY(100vh) rotate(0deg); opacity: 0; }
-            10% { opacity: 1; }
-            90% { opacity: 1; }
-            100% { transform: translateY(-100vh) rotate(360deg); opacity: 0; }
+            pointer-events: auto;
+            /* Size set by JS for proper HiDPI handling */
         }
 
         /* Card View */
@@ -101,7 +51,7 @@
             max-width: 420px;
             width: 100%;
             text-align: center;
-            backdrop-filter: blur(20px);
+            /* backdrop-filter: blur(20px); DISABLED - kills FPS */
             box-shadow:
                 0 0 40px rgba(148, 93, 214, 0.05),
                 inset 0 0 60px rgba(0, 0, 0, 0.3);
@@ -216,6 +166,61 @@
             color: #a8d4a4;
         }
 
+        .talks-section {
+            text-align: left;
+            margin-bottom: 1.5rem;
+            padding-top: 1rem;
+            border-top: 1px solid rgba(148, 93, 214, 0.15);
+        }
+
+        .talks-section h2 {
+            font-family: 'SF Mono', 'Fira Code', 'Consolas', monospace;
+            font-size: 0.7rem;
+            color: #5a6a7a;
+            text-transform: uppercase;
+            letter-spacing: 0.15em;
+            margin-bottom: 1rem;
+        }
+
+        .talk-item {
+            padding: 0.75rem;
+            background: rgba(0, 0, 0, 0.2);
+            border-radius: 4px;
+            margin-bottom: 0.5rem;
+        }
+
+        .talk-item h3 {
+            font-size: 0.9rem;
+            font-weight: 500;
+            color: #c8d8e8;
+            margin-bottom: 0.25rem;
+        }
+
+        .talk-meta {
+            font-size: 0.7rem;
+            color: #5a6a7a;
+            margin-bottom: 0.5rem;
+        }
+
+        .talk-desc {
+            font-size: 0.8rem;
+            color: #8a9aaa;
+            line-height: 1.5;
+            margin-bottom: 0.5rem;
+        }
+
+        .talk-link {
+            font-family: 'SF Mono', 'Fira Code', 'Consolas', monospace;
+            font-size: 0.75rem;
+            color: #945dd6;
+            text-decoration: none;
+            transition: color 0.2s;
+        }
+
+        .talk-link:hover {
+            color: #b87ee6;
+        }
+
         .links {
             display: flex;
             justify-content: center;
@@ -279,6 +284,11 @@
 
         #matrix-canvas.active {
             opacity: 1;
+        }
+
+        #matrix-canvas.fading {
+            opacity: 0;
+            transition: opacity 1.5s ease-out;
         }
 
         /* Resume View */
@@ -423,6 +433,7 @@
             display: flex;
             flex-direction: column;
             gap: 0.75rem;
+            z-index: 100;
         }
 
         .fab {
@@ -436,6 +447,7 @@
             justify-content: center;
             box-shadow: 0 4px 12px rgba(0,0,0,0.3);
             transition: all 0.2s ease;
+            text-decoration: none;
         }
 
         .fab:hover {
@@ -471,7 +483,7 @@
                 font-size: 11px;
             }
 
-            .card, .fab-container {
+            .card, .fab-container, #pong-canvas, #matrix-canvas {
                 display: none !important;
             }
 
@@ -595,7 +607,157 @@
                 margin: 0 auto;
             }
         }
+        /* =========================
+           RESPONSIVE DESIGN
+           ========================= */
+
+        /* Small screens (phones) - hide game, full-width card */
+        @media (max-width: 500px) {
+            body {
+                padding: 0;
+                align-items: flex-start;
+            }
+
+            #pong-canvas {
+                display: none;
+            }
+
+            .card {
+                max-width: 100%;
+                border-radius: 0;
+                border: none;
+                background: #0a0a0c;
+                box-shadow: none;
+                padding: 2rem 1.5rem;
+                min-height: 100vh;
+            }
+
+            .card::before {
+                display: none;
+            }
+
+            .avatar-container {
+                width: 100px;
+                height: 100px;
+                margin-bottom: 1rem;
+            }
+
+            .card h1 {
+                font-size: 1.4rem;
+            }
+
+            .code-bio {
+                font-size: 0.7rem;
+                padding: 0.75rem 1rem;
+            }
+
+            .talks-section h2 {
+                font-size: 0.65rem;
+            }
+
+            .talk-item h3 {
+                font-size: 0.85rem;
+            }
+
+            .talk-desc {
+                font-size: 0.75rem;
+            }
+        }
+
+        /* Medium screens (tablets) - smaller card, game visible */
+        @media (min-width: 501px) and (max-width: 768px) {
+            .card {
+                max-width: 380px;
+                padding: 2rem;
+            }
+
+            .avatar-container {
+                width: 110px;
+                height: 110px;
+            }
+        }
+
+        /* Short screens - collapse talks section */
+        @media (max-height: 700px) {
+            .talks-section {
+                display: none;
+            }
+
+            .card {
+                padding: 2rem 2rem;
+            }
+
+            .avatar-container {
+                width: 100px;
+                height: 100px;
+                margin-bottom: 1rem;
+            }
+
+            .code-bio {
+                margin-bottom: 1.5rem;
+            }
+        }
+
+        /* Very short screens - even more compact */
+        @media (max-height: 550px) {
+            .card {
+                padding: 1.5rem;
+            }
+
+            .avatar-container {
+                width: 80px;
+                height: 80px;
+            }
+
+            .card h1 {
+                font-size: 1.3rem;
+                margin-bottom: 0.25rem;
+            }
+
+            .title {
+                font-size: 0.85rem;
+            }
+
+            .subtitle {
+                margin-bottom: 1rem;
+            }
+
+            .code-bio {
+                font-size: 0.7rem;
+                line-height: 1.6;
+                padding: 0.75rem 1rem;
+                margin-bottom: 1rem;
+            }
+        }
+
+        /* No-JS fallback: show resume when targeted via URL */
+        .resume:target {
+            display: block;
+        }
+
+        .card:has(~ .resume:target) {
+            display: none;
+        }
+
+        .noscript-back {
+            display: inline-block;
+            margin-bottom: 1rem;
+            font-size: 0.9rem;
+            color: #945dd6;
+            text-decoration: none;
+        }
+
+        .noscript-back:hover {
+            text-decoration: underline;
+        }
     </style>
+    <noscript>
+        <style>
+            .bg-grid, #pong-canvas, #matrix-canvas { display: none; }
+            .card h1::before { content: '' !important; }
+            .fab-container.hidden { display: none; }
+        </style>
+    </noscript>
 </head>
 <body>
     <!-- Matrix rain canvas -->
@@ -603,28 +765,7 @@
 
     <!-- Background elements -->
     <div class="bg-grid"></div>
-    <div class="symbols">
-        <span class="symbol">|></span>
-        <span class="symbol">fn</span>
-        <span class="symbol">&</span>
-        <span class="symbol">|></span>
-        <span class="symbol">def</span>
-        <span class="symbol">%{}</span>
-        <span class="symbol">|></span>
-        <span class="symbol">end</span>
-        <span class="symbol">@</span>
-        <span class="symbol">|></span>
-        <span class="symbol">[]</span>
-        <span class="symbol">fn</span>
-        <span class="symbol">do</span>
-        <span class="symbol">|></span>
-        <span class="symbol">::</span>
-        <span class="symbol">%{}</span>
-        <span class="symbol">fn</span>
-        <span class="symbol">|></span>
-        <span class="symbol">&</span>
-        <span class="symbol">def</span>
-    </div>
+    <canvas id="pong-canvas"></canvas>
 
     <!-- Business Card View -->
     <div class="card" id="card">
@@ -635,27 +776,41 @@
         <p class="title">Software Engineer</p>
         <p class="subtitle">Elixir Specialist</p>
         <pre class="code-bio"><span class="code-comment"># What I do</span>
-<span class="code-var">:problems</span>
+[<span class="code-var">:problems</span>, <span class="code-var">:opportunities</span>]
 |&gt; <span class="code-fn">understand_deeply</span>()
 |&gt; <span class="code-fn">solve_elegantly</span>()
 |&gt; <span class="code-fn">ship_reliably</span>()
 |&gt; <span class="code-fn">document_clearly</span>()</pre>
+
+        <section class="talks-section">
+            <h2>Blogs & Talks</h2>
+            <article class="talk-item">
+                <h3>Building a Memex in Elixir</h3>
+                <p class="talk-meta">Denver Elixir Meetup · December 2021</p>
+                <p class="talk-desc">Exploring Vannevar Bush's original memex concept and my journey to build a TiddlyWiki-inspired personal knowledge system in Elixir. The UI is built with Scenic and will eventually become part of Flamelex, my larger text editor project.</p>
+                <a href="https://www.youtube.com/watch?v=ahyH5EqSDwk" target="_blank" rel="noopener" class="talk-link">Watch on YouTube →</a>
+            </article>
+        </section>
+
         <div class="links">
             <a href="https://github.com/JediLuke" target="_blank" rel="noopener" aria-label="GitHub">
                 <svg viewBox="0 0 24 24" fill="currentColor">
                     <path d="M12 0C5.37 0 0 5.37 0 12c0 5.31 3.435 9.795 8.205 11.385.6.105.825-.255.825-.57 0-.285-.015-1.23-.015-2.235-3.015.555-3.795-.735-4.035-1.41-.135-.345-.72-1.41-1.23-1.695-.42-.225-1.02-.78-.015-.795.945-.015 1.62.87 1.845 1.23 1.08 1.815 2.805 1.305 3.495.99.105-.78.42-1.305.765-1.605-2.67-.3-5.46-1.335-5.46-5.925 0-1.305.465-2.385 1.23-3.225-.12-.3-.54-1.53.12-3.18 0 0 1.005-.315 3.3 1.23.96-.27 1.98-.405 3-.405s2.04.135 3 .405c2.295-1.56 3.3-1.23 3.3-1.23.66 1.65.24 2.88.12 3.18.765.84 1.23 1.905 1.23 3.225 0 4.605-2.805 5.625-5.475 5.925.435.375.81 1.095.81 2.22 0 1.605-.015 2.895-.015 3.3 0 .315.225.69.825.57A12.02 12.02 0 0024 12c0-6.63-5.37-12-12-12z"/>
                 </svg>
             </a>
-            <button onclick="showResume()" aria-label="View Resume">
+            <a href="#resume" class="resume-btn" aria-label="View Resume">
                 <svg viewBox="0 0 24 24" fill="currentColor">
                     <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8l-6-6zm-1 2l5 5h-5V4zm-3 9h6v2h-6v-2zm0 4h6v2h-6v-2zm0-8h2v2h-2V9z"/>
                 </svg>
-            </button>
+            </a>
         </div>
     </div>
 
     <!-- Resume View -->
     <div class="resume" id="resume">
+        <noscript>
+            <a href="#" class="noscript-back">← Back to home</a>
+        </noscript>
         <header class="resume-header">
             <img src="https://avatars.githubusercontent.com/u/1879634?s=200" alt="Luke Taylor" class="resume-avatar">
             <div class="resume-intro">
@@ -748,14 +903,14 @@
 
     <!-- Floating Action Buttons (visible on resume view) -->
     <div class="fab-container hidden" id="fabs">
+        <a href="#" class="fab fab-back" aria-label="Back to Card">
+            <svg viewBox="0 0 24 24" fill="currentColor">
+                <path d="M20 11H7.83l5.59-5.59L12 4l-8 8 8 8 1.41-1.41L7.83 13H20v-2z"/>
+            </svg>
+        </a>
         <button class="fab fab-print" onclick="window.print()" aria-label="Print Resume">
             <svg viewBox="0 0 24 24" fill="currentColor">
                 <path d="M19 8H5c-1.66 0-3 1.34-3 3v6h4v4h12v-4h4v-6c0-1.66-1.34-3-3-3zm-3 11H8v-5h8v5zm3-7c-.55 0-1-.45-1-1s.45-1 1-1 1 .45 1 1-.45 1-1 1zm-1-9H6v4h12V3z"/>
-            </svg>
-        </button>
-        <button class="fab fab-back" onclick="showCard()" aria-label="Back to Card">
-            <svg viewBox="0 0 24 24" fill="currentColor">
-                <path d="M20 11H7.83l5.59-5.59L12 4l-8 8 8 8 1.41-1.41L7.83 13H20v-2z"/>
             </svg>
         </button>
     </div>
@@ -768,6 +923,8 @@
             document.getElementById('fabs').classList.remove('hidden');
             document.body.classList.remove('no-scroll');
             history.pushState({ view: 'resume' }, '', '#resume');
+            // Pause pong to save CPU when viewing resume
+            if (typeof pausePong === 'function') pausePong();
         }
 
         function showCard() {
@@ -776,6 +933,8 @@
             document.getElementById('fabs').classList.add('hidden');
             document.body.classList.add('no-scroll');
             history.pushState({ view: 'card' }, '', '/');
+            // Resume pong when back to card view
+            if (typeof resumePong === 'function') resumePong();
         }
 
         window.addEventListener('popstate', (e) => {
@@ -784,11 +943,13 @@
                 document.getElementById('resume').classList.add('visible');
                 document.getElementById('fabs').classList.remove('hidden');
                 document.body.classList.remove('no-scroll');
+                if (typeof pausePong === 'function') pausePong();
             } else {
                 document.getElementById('card').classList.remove('hidden');
                 document.getElementById('resume').classList.remove('visible');
                 document.getElementById('fabs').classList.add('hidden');
                 document.body.classList.add('no-scroll');
+                if (typeof resumePong === 'function') resumePong();
             }
         });
 
@@ -800,6 +961,18 @@
         }
 
         const card = document.getElementById('card');
+
+        // Handle resume link click with JS enhancement
+        document.querySelector('.resume-btn').addEventListener('click', (e) => {
+            e.preventDefault();
+            showResume();
+        });
+
+        // Handle back link click
+        document.querySelector('.fab-back').addEventListener('click', (e) => {
+            e.preventDefault();
+            showCard();
+        });
 
         // ===== Konami Code → Matrix Rain =====
         const konamiCode = ['ArrowUp','ArrowUp','ArrowDown','ArrowDown','ArrowLeft','ArrowRight','ArrowLeft','ArrowRight','b','a'];
@@ -865,8 +1038,6 @@
             if (matrixActive) {
                 setupMatrix();
                 canvas.classList.add('active');
-                card.classList.add('glitch-mode');
-                setTimeout(() => card.classList.remove('glitch-mode'), 1000);
                 matrixInterval = setInterval(drawMatrix, 50);
             } else {
                 canvas.classList.remove('active');
@@ -891,10 +1062,270 @@
 
         setTimeout(typeWriter, 500);
 
-        // ===== Auto-trigger matrix effect =====
-        setTimeout(() => {
-            if (!matrixActive) toggleMatrix();
-        }, 2500);
+        // ===== Background Pong Game =====
+        const pongCanvas = document.getElementById('pong-canvas');
+        const pongCtx = pongCanvas.getContext('2d', {
+            alpha: true,
+            desynchronized: true,  // Reduces latency, helps some browsers
+            willReadFrequently: false
+        });
+
+        // Disable image smoothing for crisp pixels
+        pongCtx.imageSmoothingEnabled = false;
+
+        // Handle HiDPI displays - draw at physical pixels for maximum crispness
+        const isFirefox = navigator.userAgent.includes('Firefox');
+        let canvasW, canvasH, dpr, physW, physH;
+        let lineDashPattern = [10, 10];  // Pre-allocated, updated on resize
+        let scoreFont = '72px "SF Mono", monospace';  // Pre-allocated
+
+        // Convert logical to physical pixels (always integers)
+        function px(v) {
+            return Math.round(v * dpr);
+        }
+
+        function resizePong() {
+            // Firefox struggles with high DPR canvas, cap at 1
+            const maxDpr = isFirefox ? 1 : 2;
+            dpr = Math.min(window.devicePixelRatio || 1, maxDpr);
+
+            const w = window.innerWidth;
+            const h = window.innerHeight;
+
+            // Set CSS display size (logical pixels)
+            pongCanvas.style.width = w + 'px';
+            pongCanvas.style.height = h + 'px';
+
+            // Physical pixel dimensions (integers only!)
+            physW = Math.floor(w * dpr);
+            physH = Math.floor(h * dpr);
+            pongCanvas.width = physW;
+            pongCanvas.height = physH;
+
+            // Store logical dimensions for game logic
+            canvasW = w;
+            canvasH = h;
+
+            // Update pre-allocated values that depend on dpr
+            lineDashPattern[0] = px(10);
+            lineDashPattern[1] = px(10);
+            scoreFont = px(72) + 'px "SF Mono", monospace';
+        }
+        resizePong();
+        window.addEventListener('resize', resizePong);
+
+        // Game constants
+        const PADDLE_HEIGHT = 80;
+        const PADDLE_WIDTH = 8;
+        const BALL_SIZE = 10;
+        const BASE_SPEED = 250; // pixels per second
+        const WIN_SCORE = 5;
+
+        // Game state
+        let playerY = window.innerHeight / 2 - PADDLE_HEIGHT / 2;
+        let aiY = window.innerHeight / 2 - PADDLE_HEIGHT / 2;
+        let ballX = window.innerWidth / 2;
+        let ballY = window.innerHeight / 2;
+        let ballVX = BASE_SPEED;
+        let ballVY = BASE_SPEED * 0.5;
+        let playerScore = 0;
+        let aiScore = 0;
+        let gameRunning = true;
+        let pongPaused = false;  // Pause when viewing resume to save CPU
+        let targetPlayerY = playerY;
+        let lastTimestamp = 0;
+
+        // Mouse control
+        document.addEventListener('mousemove', (e) => {
+            targetPlayerY = e.clientY - PADDLE_HEIGHT / 2;
+        });
+
+        // Touch control
+        document.addEventListener('touchmove', (e) => {
+            targetPlayerY = e.touches[0].clientY - PADDLE_HEIGHT / 2;
+        }, { passive: true });
+
+        function resetBall() {
+            ballX = window.innerWidth / 2;
+            ballY = window.innerHeight / 2;
+            ballVX = (Math.random() > 0.5 ? 1 : -1) * BASE_SPEED;
+            ballVY = (Math.random() - 0.5) * BASE_SPEED;
+        }
+
+        function resetGame() {
+            playerScore = 0;
+            aiScore = 0;
+            resetBall();
+            gameRunning = true;
+        }
+
+        function triggerWinEffect() {
+            gameRunning = false;
+            matrixActive = true;
+            setupMatrix();
+            canvas.classList.add('active');
+            matrixInterval = setInterval(drawMatrix, 65);
+
+            setTimeout(() => {
+                canvas.classList.add('fading');
+            }, 4000);
+
+            setTimeout(() => {
+                matrixActive = false;
+                canvas.classList.remove('active', 'fading');
+                clearInterval(matrixInterval);
+                ctx.clearRect(0, 0, canvas.width, canvas.height);
+                resetGame();
+            }, 5500);
+        }
+
+        function updatePong(dt) {
+            if (!gameRunning) return;
+
+            const h = window.innerHeight;
+            const w = window.innerWidth;
+
+            // Clamp and apply player position smoothly
+            targetPlayerY = Math.max(0, Math.min(h - PADDLE_HEIGHT, targetPlayerY));
+            playerY = targetPlayerY;
+
+            // Move ball
+            ballX += ballVX * dt;
+            ballY += ballVY * dt;
+
+            // Top/bottom bounce
+            if (ballY <= 0) {
+                ballY = 0;
+                ballVY = Math.abs(ballVY);
+            } else if (ballY >= h - BALL_SIZE) {
+                ballY = h - BALL_SIZE;
+                ballVY = -Math.abs(ballVY);
+            }
+
+            // Player paddle collision (with tunneling fix)
+            const playerPaddleX = 28 + PADDLE_WIDTH;
+            if (ballX <= playerPaddleX &&
+                ballX + Math.abs(ballVX * dt) >= 20 &&  // Was it near paddle this frame?
+                ballY + BALL_SIZE >= playerY &&
+                ballY <= playerY + PADDLE_HEIGHT &&
+                ballVX < 0) {
+                ballVX = Math.abs(ballVX) * 1.20;
+                ballVY += (ballY - (playerY + PADDLE_HEIGHT / 2)) * 3;
+                ballX = playerPaddleX;  // Snap to paddle edge
+            }
+
+            // AI paddle collision (with tunneling fix)
+            const aiPaddleX = w - 28 - PADDLE_WIDTH - BALL_SIZE;
+            if (ballX >= aiPaddleX &&
+                ballX - Math.abs(ballVX * dt) <= w - 20 &&  // Was it near paddle this frame?
+                ballY + BALL_SIZE >= aiY &&
+                ballY <= aiY + PADDLE_HEIGHT &&
+                ballVX > 0) {
+                ballVX = -Math.abs(ballVX) * 1.20;
+                ballVY += (ballY - (aiY + PADDLE_HEIGHT / 2)) * 3;
+                ballX = aiPaddleX;  // Snap to paddle edge
+            }
+
+            // No speed limit - let it rip!
+
+            // Scoring
+            if (ballX < -BALL_SIZE) {
+                aiScore++;
+                if (aiScore >= WIN_SCORE) triggerWinEffect();
+                else resetBall();
+            } else if (ballX > w + BALL_SIZE) {
+                playerScore++;
+                if (playerScore >= WIN_SCORE) triggerWinEffect();
+                else resetBall();
+            }
+
+            // AI movement
+            const aiCenter = aiY + PADDLE_HEIGHT / 2;
+            const aiSpeed = 200 * dt;
+            if (aiCenter < ballY - 20) aiY += aiSpeed;
+            else if (aiCenter > ballY + 20) aiY -= aiSpeed;
+            aiY = Math.max(0, Math.min(h - PADDLE_HEIGHT, aiY));
+        }
+
+        // Pre-allocated values to avoid GC pressure
+        const PONG_COLOR = 'rgba(148, 93, 214, 0.2)';
+        const EMPTY_DASH = [];
+
+        function drawPong() {
+            // Clear at physical size
+            pongCtx.clearRect(0, 0, physW, physH);
+
+            pongCtx.fillStyle = PONG_COLOR;
+            pongCtx.strokeStyle = PONG_COLOR;
+
+            // Center line (using pre-allocated dash pattern)
+            pongCtx.setLineDash(lineDashPattern);
+            pongCtx.beginPath();
+            pongCtx.moveTo(physW >> 1, 0);
+            pongCtx.lineTo(physW >> 1, physH);
+            pongCtx.stroke();
+            pongCtx.setLineDash(EMPTY_DASH);
+
+            // Paddles - all integer physical pixels
+            const paddleW = px(PADDLE_WIDTH);
+            const paddleH = px(PADDLE_HEIGHT);
+            pongCtx.fillRect(px(20), px(playerY), paddleW, paddleH);
+            pongCtx.fillRect(physW - px(20) - paddleW, px(aiY), paddleW, paddleH);
+
+            // Ball - integer physical pixels
+            const ballPx = px(BALL_SIZE);
+            const ballDrawX = px(ballX) - (ballPx >> 1);
+            const ballDrawY = px(ballY) - (ballPx >> 1);
+            pongCtx.fillRect(ballDrawX, ballDrawY, ballPx, ballPx);
+
+            // Score - bottom center of each half
+            pongCtx.font = scoreFont;
+            const scoreY = physH - px(40);
+            pongCtx.fillText(playerScore, (physW >> 2) - px(20), scoreY);  // Center of left half
+            pongCtx.fillText(aiScore, (physW >> 2) * 3 - px(20), scoreY);  // Center of right half
+        }
+
+        let pongAnimationId = null;
+
+        function pongLoop(timestamp) {
+            if (pongPaused) {
+                pongAnimationId = null;
+                return;  // Stop the loop when paused
+            }
+
+            if (!lastTimestamp) lastTimestamp = timestamp;
+
+            const dt = Math.min((timestamp - lastTimestamp) / 1000, 0.1);
+            lastTimestamp = timestamp;
+
+            updatePong(dt);
+            drawPong();
+
+            pongAnimationId = requestAnimationFrame(pongLoop);
+        }
+
+        function startPong() {
+            if (!pongAnimationId && !pongPaused) {
+                lastTimestamp = 0;  // Reset timestamp to avoid jump
+                pongAnimationId = requestAnimationFrame(pongLoop);
+            }
+        }
+
+        function pausePong() {
+            pongPaused = true;
+            if (pongAnimationId) {
+                cancelAnimationFrame(pongAnimationId);
+                pongAnimationId = null;
+            }
+        }
+
+        function resumePong() {
+            pongPaused = false;
+            startPong();
+        }
+
+        // Start the game
+        startPong();
     </script>
 </body>
 </html>
