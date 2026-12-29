@@ -5,6 +5,8 @@ on:
     branches: [main]
     paths:
       - index.html
+      - 404.html
+      - blog/**
       - .github/workflows/deploy.yml
   workflow_dispatch:
 
@@ -20,11 +22,12 @@ jobs:
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
 
-      # Only index.html is published, never the notes or README.
+      # Only these files are published, never the README.
       - name: Collect site files
         run: |
           mkdir dist
-          cp index.html dist/
+          cp index.html 404.html dist/
+          cp -r blog dist/
 
       - uses: cloudflare/wrangler-action@953926a2e2182532811c01a25e53647d93bf07c0 # v4.1.3
         with:

@@ -1,0 +1,50 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Quillex Hits 1.0 &ndash; the First Native Elixir Text Editor | JediLuke</title>
+    <meta name="description" content="My ElixirConf US 2026 lightning talk on Quillex, a text editor written entirely in Elixir.">
+    <link rel="canonical" href="https://jediluke.space/blog/quillex-1-0/">
+    <meta property="og:type" content="article">
+    <meta property="og:title" content="Quillex Hits 1.0 &ndash; the First Native Elixir Text Editor">
+    <meta property="og:description" content="My ElixirConf US 2026 lightning talk on Quillex, a text editor written entirely in Elixir.">
+    <meta property="og:url" content="https://jediluke.space/blog/quillex-1-0/">
+    <meta property="og:image" content="https://i.ytimg.com/vi/6d69M74qRKI/hqdefault.jpg">
+    <link rel="stylesheet" href="/blog/blog.css">
+</head>
+<body>
+    <nav class="site-nav"><a href="/">jediluke.space</a> <span>/</span> <a href="/blog/">blog</a></nav>
+    <main>
+        <article class="post">
+            <header>
+                <h1>Quillex Hits 1.0 &ndash; the First Native Elixir Text Editor</h1>
+                <p class="meta"><time datetime="2026-09">ElixirConf US · September 2026 · 7 min</time></p>
+            </header>
+
+            <iframe class="video" src="https://www.youtube-nocookie.com/embed/6d69M74qRKI" title="Quillex Hits 1.0 &ndash; the First Native Elixir Text Editor" allow="accelerometer; encrypted-media; gyroscope; picture-in-picture; web-share" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe>
+
+            <p>Quillex is a text editor written entirely in Elixir, rendered natively with Scenic. It does what you'd expect from a notepad-style editor: tabs, syntax highlighting, menus, a file navigator, and find and replace across a whole project. It took 472 commits to get to 1.0.</p>
+
+            <h2>How it's built</h2>
+
+            <p>I think of a Scenic app as having a front end and a back end. The back end follows the conventions React developers will know: a store, actions and reducers. On the front end, every component is its own Elixir process in a normal supervision tree. Scenic combines them all into one picture and sends the drawing commands to a driver.</p>
+
+            <p>Scenic works at the level of "draw a rectangle here", so building an editor meant building the layers above that first: menus, text fields, scroll bars and a layout library. They're all reusable if you want to build your own desktop app.</p>
+
+            <h2>Specs first</h2>
+
+            <p>I also wrote Sexy Spex, a Given/When/Then layer on top of ExUnit. Each spec drives a real, running copy of Quillex: type this, press backspace, check what's on screen. I use agents to help write the specs, then tell them to go and make it work. The demo at the end shows the specs running.</p>
+
+            <h2>Links</h2>
+            <ul>
+                <li><a href="https://github.com/JediLuke/quillex">Quillex</a>, the editor</li>
+                <li><a href="https://github.com/JediLuke/spex">Sexy Spex</a>, the spec framework</li>
+                <li><a href="https://github.com/JediLuke/scenic-widget-contrib">scenic-widget-contrib</a>, the reusable components</li>
+                <li><a href="https://github.com/ScenicFramework/scenic">Scenic</a>, the GUI library it's built on</li>
+            </ul>
+        </article>
+    </main>
+    <footer>Questions? I'm @JediLuke on the <a href="https://elixir-slack.community">Elixir Slack</a>.</footer>
+</body>
+</html>

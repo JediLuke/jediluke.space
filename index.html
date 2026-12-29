@@ -23,8 +23,9 @@
             padding: 1rem;
         }
 
+        /* Card view: only scrolls when the card is taller than the window */
         body.no-scroll {
-            overflow: hidden;
+            overflow: hidden auto;
         }
 
         /* Background grid disabled - caused Firefox performance issues */
@@ -166,47 +167,35 @@
             color: #a8d4a4;
         }
 
-        .resume-callout {
-            display: flex;
+        .resume-cta {
+            display: inline-flex;
             align-items: center;
-            justify-content: space-between;
-            gap: 1rem;
-            margin: -0.75rem 0 1.5rem;
-            padding: 0.7rem 1rem;
-            font-family: 'SF Mono', 'Fira Code', 'Consolas', monospace;
-            font-size: 0.78rem;
-            color: #c8d8e8;
+            gap: 0.6rem;
+            margin-bottom: 1.75rem;
+            padding: 0.65rem 1.4rem;
+            font-size: 0.95rem;
+            font-weight: 600;
+            color: #fff;
             text-decoration: none;
-            background: rgba(148, 93, 214, 0.08);
-            border: 1px solid rgba(148, 93, 214, 0.35);
+            background: #7c42c4;
             border-radius: 4px;
-            transition: background 0.2s, border-color 0.2s;
+            transition: background 0.2s;
         }
 
-        .resume-callout-cmd {
-            color: #8a9aaa;
+        .resume-cta:hover {
+            background: #8f55d8;
         }
 
-        .resume-callout-prompt {
-            color: #945dd6;
+        .resume-cta:focus-visible {
+            outline: 2px solid #d0a6f2;
+            outline-offset: 3px;
         }
 
-        .resume-callout-label {
-            color: #b87ee6;
-            white-space: nowrap;
-        }
-
-        .resume-callout-arrow {
-            display: inline-block;
+        .resume-cta-arrow {
             transition: transform 0.2s;
         }
 
-        .resume-callout:hover {
-            background: rgba(148, 93, 214, 0.16);
-            border-color: rgba(148, 93, 214, 0.7);
-        }
-
-        .resume-callout:hover .resume-callout-arrow {
+        .resume-cta:hover .resume-cta-arrow {
             transform: translateX(4px);
         }
 
@@ -265,6 +254,18 @@
             color: #b87ee6;
         }
 
+        .talks-all {
+            display: inline-block;
+            margin-top: 0.75rem;
+            font-size: 0.85rem;
+            color: #b87ee6;
+            text-decoration: none;
+        }
+
+        .talks-all:hover {
+            text-decoration: underline;
+        }
+
         .talks-header {
             display: flex;
             align-items: center;
@@ -280,14 +281,6 @@
             display: flex;
             align-items: center;
             gap: 0.35rem;
-        }
-
-        .talks-count {
-            font-family: 'SF Mono', 'Fira Code', 'Consolas', monospace;
-            font-size: 0.65rem;
-            color: #5a6a7a;
-            min-width: 2.6em;
-            text-align: center;
         }
 
         .talks-btn {
@@ -311,12 +304,19 @@
             outline: none;
         }
 
+        /* Slides share one grid cell, so the card keeps its height as they change */
+        .talks-track {
+            display: grid;
+        }
+
         .talks-track .talk-item {
-            display: none;
+            grid-area: 1 / 1;
+            margin-bottom: 0;
+            visibility: hidden;
         }
 
         .talks-track .talk-item.is-active {
-            display: block;
+            visibility: visible;
             animation: talkFade 0.35s ease;
         }
 
@@ -1108,9 +1108,44 @@
             }
         }
 
-        /* Short screens - collapse talks section */
-        @media (max-height: 700px) {
+        /* Laptop heights - tighten the card so it fits */
+        @media (min-width: 501px) and (max-height: 1020px) {
+            .card {
+                padding: 1.75rem 2.25rem;
+            }
+
+            .avatar-container {
+                width: 90px;
+                height: 90px;
+                margin-bottom: 1rem;
+            }
+
+            .subtitle {
+                margin-bottom: 1rem;
+            }
+
+            .resume-cta {
+                margin-bottom: 1.25rem;
+            }
+
+            .code-bio {
+                line-height: 1.55;
+                padding: 0.75rem 1.25rem;
+                margin-bottom: 1.25rem;
+            }
+
             .talks-section {
+                margin-bottom: 1.25rem;
+            }
+        }
+
+        /* Short screens - keep the link to all posts, drop the previews */
+        @media (max-height: 700px) {
+            .talks-all {
+                margin-top: 0;
+            }
+
+            .talks-header, .talks-track {
                 display: none;
             }
 
@@ -1213,17 +1248,13 @@
 |&gt; <span class="code-fn">ship_reliably</span>()
 |&gt; <span class="code-fn">document_clearly</span>()</pre>
 
-        <a href="#resume" class="resume-callout resume-btn">
-            <span class="resume-callout-cmd"><span class="resume-callout-prompt">$</span> cat ~/resume</span>
-            <span class="resume-callout-label">My resume <span class="resume-callout-arrow">→</span></span>
-        </a>
+        <a href="#resume" class="resume-cta resume-btn">View my resume <span class="resume-cta-arrow" aria-hidden="true">→</span></a>
 
         <section class="talks-section">
             <div class="talks-header">
-                <h2>Blogs & Talks</h2>
+                <h2>Blog &amp; Talks</h2>
                 <div class="talks-nav">
                     <button type="button" class="talks-btn" id="talks-prev" aria-label="Previous talk">&lsaquo;</button>
-                    <span class="talks-count" id="talks-count" aria-live="polite">1 / 2</span>
                     <button type="button" class="talks-btn" id="talks-next" aria-label="Next talk">&rsaquo;</button>
                 </div>
             </div>
@@ -1231,16 +1262,17 @@
                 <article class="talk-item is-active">
                     <h3>Quillex Hits 1.0 &ndash; the First Native Elixir Text Editor</h3>
                     <p class="talk-meta">ElixirConf US · September 2026</p>
-                    <p class="talk-desc">A talk I gave at ElixirConf celebrating Quillex reaching 1.0: a text editor written entirely in Elixir, rendered natively with Scenic. Why build an editor in the BEAM, how I used agentic development techniques like spec-driven development to get there, and where the project goes next.</p>
-                    <a href="https://www.youtube.com/watch?v=6d69M74qRKI&amp;list=PLVqsKC3zWaDc&amp;index=12" target="_blank" rel="noopener" class="talk-link">Watch on YouTube →</a>
+                    <p class="talk-desc">My lightning talk on a text editor written entirely in Elixir: how it's built, how I used agents and executable specs to get it to 1.0, and a live demo.</p>
+                    <a href="/blog/quillex-1-0/" class="talk-link">Read &amp; watch →</a>
                 </article>
                 <article class="talk-item">
                     <h3>Building a Memex in Elixir</h3>
                     <p class="talk-meta">Denver Elixir Meetup · December 2021</p>
                     <p class="talk-desc">Exploring Vannevar Bush's original memex concept and my journey to build a TiddlyWiki-inspired personal knowledge system in Elixir. The UI is built with Scenic and will eventually become part of Flamelex, my larger text editor project.</p>
-                    <a href="https://www.youtube.com/watch?v=ahyH5EqSDwk" target="_blank" rel="noopener" class="talk-link">Watch on YouTube →</a>
+                    <a href="/blog/memex-in-elixir/" class="talk-link">Read &amp; watch →</a>
                 </article>
             </div>
+            <a href="/blog/" class="talks-all">All posts and talks →</a>
         </section>
 
         <div class="links">
@@ -1257,11 +1289,6 @@
             <a href="https://elixir-slack.community" target="_blank" rel="noopener" aria-label="Elixir Slack">
                 <svg viewBox="0 0 24 24" fill="currentColor">
                     <path d="M5.042 15.165a2.528 2.528 0 0 1-2.52 2.523A2.528 2.528 0 0 1 0 15.165a2.527 2.527 0 0 1 2.522-2.52h2.52v2.52zm1.271 0a2.527 2.527 0 0 1 2.521-2.52 2.527 2.527 0 0 1 2.521 2.52v6.313A2.528 2.528 0 0 1 8.834 24a2.528 2.528 0 0 1-2.521-2.522v-6.313zM8.834 5.042a2.528 2.528 0 0 1-2.521-2.52A2.528 2.528 0 0 1 8.834 0a2.528 2.528 0 0 1 2.521 2.522v2.52H8.834zm0 1.271a2.528 2.528 0 0 1 2.521 2.521 2.528 2.528 0 0 1-2.521 2.521H2.522A2.528 2.528 0 0 1 0 8.834a2.528 2.528 0 0 1 2.522-2.521h6.312zm10.122 2.521a2.528 2.528 0 0 1 2.522-2.521A2.528 2.528 0 0 1 24 8.834a2.528 2.528 0 0 1-2.522 2.521h-2.522V8.834zm-1.268 0a2.528 2.528 0 0 1-2.523 2.521 2.527 2.527 0 0 1-2.52-2.521V2.522A2.527 2.527 0 0 1 15.165 0a2.528 2.528 0 0 1 2.523 2.522v6.312zm-2.523 10.122a2.528 2.528 0 0 1 2.523 2.522A2.528 2.528 0 0 1 15.165 24a2.527 2.527 0 0 1-2.52-2.522v-2.522h2.52zm0-1.268a2.527 2.527 0 0 1-2.52-2.523 2.526 2.526 0 0 1 2.52-2.52h6.313A2.527 2.527 0 0 1 24 15.165a2.528 2.528 0 0 1-2.522 2.523h-6.313z"/>
-                </svg>
-            </a>
-            <a href="#resume" class="resume-btn" aria-label="View Resume">
-                <svg viewBox="0 0 24 24" fill="currentColor">
-                    <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8l-6-6zm-1 2l5 5h-5V4zm-3 9h6v2h-6v-2zm0 4h6v2h-6v-2zm0-8h2v2h-2V9z"/>
                 </svg>
             </a>
         </div>
@@ -1889,7 +1916,6 @@
             const section = document.querySelector('.talks-section');
             const prevBtn = document.getElementById('talks-prev');
             const nextBtn = document.getElementById('talks-next');
-            const counter = document.getElementById('talks-count');
             const INTERVAL_MS = 8000;
 
             let index = 0;
@@ -1899,7 +1925,6 @@
             function show(i) {
                 index = (i + items.length) % items.length;
                 items.forEach((el, n) => el.classList.toggle('is-active', n === index));
-                counter.textContent = `${index + 1} / ${items.length}`;
             }
 
             function stop() {

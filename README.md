@@ -31,14 +31,16 @@ I create tools that make developers' lives better. My focus is on Elixir and the
 This is the source for [jediluke.space](https://jediluke.space) — my personal site.
 
 ```
-index.html    # Single-page business card site
+index.html    # Business card and resume
+blog/         # Blog list, plus a folder per post
+404.html      # Not found page
 ```
 
 Keeping it simple for now. More to come.
 
 ### Deployment
 
-Hosted on [Cloudflare Pages](https://pages.cloudflare.com/) (free tier). Pushing a change to `index.html` on `main` deploys it automatically with a GitHub Action (`.github/workflows/deploy.yml`). No build step, and only `index.html` is published.
+Hosted on [Cloudflare Pages](https://pages.cloudflare.com/) (free tier). Pushing to `main` deploys the site automatically with a GitHub Action (`.github/workflows/deploy.yml`). No build step. Only `index.html`, `404.html` and `blog/` are published.
 
 ---
 

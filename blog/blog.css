@@ -1,0 +1,58 @@
+* { margin: 0; padding: 0; box-sizing: border-box; }
+
+:root {
+    --mono: 'SF Mono', 'Fira Code', 'Consolas', monospace;
+    --purple: #945dd6;
+    --purple-light: #b87ee6;
+    --muted: #8292a2;
+    --line: rgba(148, 93, 214, 0.2);
+}
+
+body {
+    background: #0a0a0c;
+    color: #c4ced8;
+    font: 1.0625rem/1.75 -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Oxygen, Ubuntu, sans-serif;
+    padding: 2rem 1.25rem 4rem;
+}
+
+main, .site-nav, footer { max-width: 680px; margin: 0 auto; }
+
+a { color: var(--purple-light); text-underline-offset: 3px; }
+a:hover { color: #d0a6f2; }
+a:focus-visible { outline: 2px solid var(--purple); outline-offset: 3px; }
+
+.site-nav { font-family: var(--mono); font-size: 0.85rem; margin-bottom: 3.5rem; }
+.site-nav a { text-decoration: none; }
+.site-nav span { color: var(--muted); }
+
+h1 { font-size: clamp(1.7rem, 5vw, 2.3rem); line-height: 1.25; font-weight: 600; color: #f0f0f2; text-wrap: balance; }
+h2 { font-size: 1.25rem; line-height: 1.4; color: #e8e8e8; margin: 2.75rem 0 0.75rem; }
+.meta { font-family: var(--mono); font-size: 0.8rem; color: var(--muted); }
+
+/* Posts */
+.post > header { margin-bottom: 2.25rem; }
+.post > header .meta { margin-top: 0.75rem; }
+.post p, .post ul, .post blockquote { margin-bottom: 1.25rem; }
+.post ul { padding-left: 1.25rem; }
+.post li { margin-bottom: 0.4rem; }
+.post li::marker { color: var(--purple); }
+.post blockquote { border-left: 2px solid var(--purple); padding-left: 1rem; color: #a8b4c0; }
+code { font-family: var(--mono); font-size: 0.88em; color: #d8c4ee; }
+pre {
+    margin: 0 0 1.5rem; padding: 1rem 1.25rem; overflow-x: auto;
+    background: #121218; border: 1px solid var(--line); border-radius: 4px;
+    font-size: 0.875rem; line-height: 1.65;
+}
+pre code { font-size: 1em; color: #c8d8e8; }
+
+.video { display: block; width: 100%; aspect-ratio: 16 / 9; border: 1px solid var(--line); border-radius: 4px; margin-bottom: 2rem; }
+
+/* Index */
+.list { list-style: none; margin-bottom: 3rem; }
+.list li { padding: 1.25rem 0; border-top: 1px solid var(--line); }
+.list h3 { font-size: 1.1rem; line-height: 1.4; font-weight: 600; margin-bottom: 0.25rem; }
+.list h3 a { color: #e8e8e8; text-decoration: none; }
+.list h3 a:hover { color: var(--purple-light); }
+.list p:last-child { margin-top: 0.5rem; font-size: 1rem; line-height: 1.6; }
+
+footer { margin-top: 4rem; padding-top: 1.25rem; border-top: 1px solid var(--line); font-size: 0.9rem; color: var(--muted); }
